@@ -1,0 +1,29 @@
+name: Publier l'application
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publier.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer et verifier index.html
+        run: |
+          curl -fsSL "https://paste.rs/jXYJe" -o app.b64
+          base64 -d app.b64 | gunzip > index.html
+          rm app.b64
+          echo "8817a640c75ff9bdf0c34ff07e33fcad5dc2f0bfd685f3a5085ce579c410d5f5  index.html" | sha256sum -c -
+      - name: Enregistrer le fichier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Ajoute l'application listes de cadeaux"
+          git push
