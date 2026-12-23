@@ -258,6 +258,18 @@ body.modal-open{overflow:hidden}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#5479ad;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:90;box-shadow:0 8px 24px rgba(18,46,84,.3)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 body.has-propose #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
+.bday-list{display:flex;flex-direction:column}
+.bday-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#fff6e6,#ffe9dc);border:2px solid #ffd4b8;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.bday-card .person-avatar{background:#ffe0c9}
+.bday-info{flex:1;min-width:0}
+.bday-name{display:block;font-size:19px;font-weight:900;color:var(--ink-title);line-height:1.2;overflow-wrap:anywhere}
+.bday-when{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px;background:#fff;color:var(--peach-ink);border:1.5px solid #ffd4b8}
+.bday-card.soon .bday-when{background:#f6c5ba;color:#7a2c20;border-color:#f0a99b}
+.bday-date{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-top:4px}
+.badge.fam{background:#ece7fb;color:#4b3f8c}
+.fam-by{margin-top:10px;font-size:14px;font-weight:800;color:var(--mint-ink);background:var(--mint);border-radius:11px;padding:6px 10px;display:inline-block}
+.home-codes{margin-top:14px}
+.home-codes .field-help{margin-top:6px;text-align:center}
 @media (min-width:640px){
   .modal-backdrop{align-items:center;padding:20px}
   .modal{border-radius:26px;padding:22px}
@@ -356,22 +368,47 @@ function normalizePerson(p){
     occasion: OCC[p.occasion] ? p.occasion : 'noel',
     date: typeof p.date === 'string' ? p.date : '',
     budget: budgetNum(p.budget),
+    familyId: typeof p.familyId === 'string' ? p.familyId : '',
     gifts: Array.isArray(p.gifts) ? p.gifts.map(normalizeGift) : []
   };
 }
+function normalizeFamily(f){
+  f = f || {};
+  return {
+    famId: String(f.famId || uid()),
+    name: String(f.name || 'Liste famille'),
+    occasion: OCC[f.occasion] ? f.occasion : 'noel',
+    date: typeof f.date === 'string' ? f.date : '',
+    memberName: typeof f.memberName === 'string' ? f.memberName : '',
+    gifts: Array.isArray(f.gifts) ? f.gifts.map(function(g){
+      g = g || {};
+      return {
+        id: String(g.id || uid()),
+        name: String(g.name || 'Cadeau'),
+        price: giftPrice({price: g.price}),
+        checked: !!g.checked,
+        by: typeof g.by === 'string' ? g.by : ''
+      };
+    }) : []
+  };
+}
 function normalizeState(d){
-  return { people: Array.isArray(d && d.people) ? d.people.map(normalizePerson) : [] };
+  return {
+    people: Array.isArray(d && d.people) ? d.people.map(normalizePerson) : [],
+    family: Array.isArray(d && d.family) ? d.family.map(normalizeFamily) : []
+  };
 }
 function loadState(){
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return {people:[]};
+    if(!raw) return {people:[], family:[]};
     return normalizeState(JSON.parse(raw));
-  } catch(e){ return {people:[]}; }
+  } catch(e){ return {people:[], family:[]}; }
 }
 var state = loadState();
 var view = 'home';
 var currentId = null;
+var currentFamilyId = null;
 var selection = new Set();
 var modalState = null;
 var shareState = null;
@@ -386,6 +423,7 @@ function save(){
   }
 }
 function getPerson(id){ for(var i=0;i<state.people.length;i++){ if(state.people[i].id === id) return state.people[i]; } return null; }
+function getFamily(famId){ for(var i=0;i<state.family.length;i++){ if(state.family[i].famId === famId) return state.family[i]; } return null; }
 function findGift(id){
   var p = getPerson(currentId); if(!p) return null;
   for(var i=0;i<p.gifts.length;i++){ if(p.gifts[i].id === id) return p.gifts[i]; }
@@ -435,6 +473,11 @@ function render(){
   var html = '';
   if(view === 'home') html = renderHome();
   else if(view === 'person') html = renderPerson(getPerson(currentId));
+  else if(view === 'family'){
+    var fam = getFamily(currentFamilyId);
+    if(!fam){ view = 'home'; currentFamilyId = null; html = renderHome(); }
+    else html = renderFamily(fam);
+  }
   else if(view === 'recap') html = renderRecap();
   $('#app').innerHTML = html;
   document.querySelectorAll('.tab').forEach(function(b){
@@ -469,7 +512,9 @@ function renderHome(){
       <h2>Pas encore de liste !</h2>
       <p>Crée une liste pour chaque personne : Noël, anniversaire… et ajoute tes idées de cadeaux.</p>
       <button type="button" class="btn btn-primary btn-big" data-act="new-person">＋ Créer une première liste</button>
-    </section>`;
+    </section>
+    ${renderFamilyHome()}
+    ${renderCodeImportButton()}`;
   }
   var t = allTotals();
   var html = `<div class="mini-totals">
@@ -477,6 +522,7 @@ function renderHome(){
     <div class="mini-card mint"><span class="mini-label">Acheté</span><span class="mini-value">${money(t.bought)}</span></div>
     <div class="mini-card peach"><span class="mini-label">Reste</span><span class="mini-value">${money(t.remaining)}</span></div>
   </div>
+  ${renderBirthdays()}
   <div class="section-head">
     <h2 class="section-title">🎁 Mes listes</h2>
     <button type="button" class="btn btn-primary btn-sm" data-act="new-person">＋ Personne</button>
@@ -484,7 +530,141 @@ function renderHome(){
   <div class="cards">`;
   state.people.forEach(function(p){ html += renderPersonCard(p); });
   html += `</div>
-  <button type="button" class="btn btn-soft btn-big btn-block" data-act="new-person">＋ Ajouter une personne</button>`;
+  <button type="button" class="btn btn-soft btn-big btn-block" data-act="new-person">＋ Ajouter une personne</button>
+  ${renderFamilyHome()}
+  ${renderCodeImportButton()}`;
+  return html;
+}
+
+/* ===== Anniversaires dans les 30 jours ===== */
+function fmtDayMonth(iso){
+  if(!iso) return '';
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if(!m) return iso;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  try { return new Intl.DateTimeFormat('fr-FR', {day:'numeric', month:'long'}).format(d); }
+  catch(e){ return iso; }
+}
+function daysUntilBirthday(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if(!m) return null;
+  var mo = +m[2] - 1, da = +m[3];
+  if(mo < 0 || mo > 11 || da < 1 || da > 31) return null;
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  for(var y = today.getFullYear(); y <= today.getFullYear() + 2; y++){
+    var d = new Date(y, mo, da);
+    if(d.getMonth() !== mo){
+      if(mo === 1 && da === 29) d = new Date(y, 2, 1);
+      else return null;
+    }
+    if(d >= today) return Math.round((d - today) / 86400000);
+  }
+  return null;
+}
+function upcomingBirthdays(){
+  var list = [];
+  state.people.forEach(function(p){
+    if(p.occasion !== 'anniversaire' || !p.date) return;
+    var days = daysUntilBirthday(p.date);
+    if(days != null && days <= 30) list.push({p: p, days: days});
+  });
+  list.sort(function(a, b){ return a.days - b.days; });
+  return list;
+}
+function renderBirthdays(){
+  var list = upcomingBirthdays();
+  if(!list.length) return '';
+  var html = `<div class="section-head">
+    <h2 class="section-title">🎂 Anniversaires dans le mois</h2>
+  </div>
+  <div class="bday-list">`;
+  list.forEach(function(item){
+    var p = item.p, d = item.days;
+    var when = d === 0 ? "C'est aujourd'hui ! 🎉" : (d === 1 ? "C'est demain !" : 'Dans ' + d + ' jours');
+    html += `<button type="button" class="bday-card ${d <= 7 ? 'soon' : ''}" data-act="open-person" data-id="${p.id}">
+      <span class="person-avatar">🎂</span>
+      <span class="bday-info">
+        <span class="bday-name">${esc(p.name)}</span>
+        <span class="bday-when">🎈 ${when}</span>
+        <span class="bday-date">📅 ${esc(fmtDayMonth(p.date))} · ${p.gifts.length} cadeau${p.gifts.length > 1 ? 'x' : ''} dans la liste</span>
+      </span>
+      <span class="chev">›</span>
+    </button>`;
+  });
+  return html + '</div>';
+}
+function renderFamilyHome(){
+  if(!state.family.length) return '';
+  var html = `<div class="section-head">
+    <h2 class="section-title">👨‍👩‍👧‍👦 Listes famille</h2>
+  </div>
+  <div class="cards">`;
+  state.family.forEach(function(f){
+    var occ = OCC[f.occasion];
+    var checkedCount = f.gifts.filter(function(g){ return g.checked; }).length;
+    html += `<button type="button" class="person-card" data-act="open-family" data-id="${esc(f.famId)}">
+      <span class="person-card-top">
+        <span class="person-avatar ${occ.cls}">${occ.emoji}</span>
+        <span class="person-card-info">
+          <span class="person-name">${esc(f.name)}</span>
+          <span class="person-meta"><span class="badge fam">👨‍👩‍👧‍👦 Famille</span><span class="badge ${occ.cls}">${occ.emoji} ${occ.label}</span></span>
+        </span>
+        <span class="chev">›</span>
+      </span>
+      <span class="person-foot">${f.gifts.length} cadeau${f.gifts.length > 1 ? 'x' : ''} · ${checkedCount} coché${checkedCount > 1 ? 's' : ''} par toi${f.memberName ? ' (' + esc(f.memberName) + ')' : ''}</span>
+    </button>`;
+  });
+  return html + '</div>';
+}
+function renderCodeImportButton(){
+  return `<div class="home-codes">
+    <button type="button" class="btn btn-soft btn-big btn-block" data-act="open-code-import">📥 J'ai reçu un code famille</button>
+    <p class="field-help">Colle ici un code reçu pour cocher les cadeaux, ou pour envoyer ce que tu as pris.</p>
+  </div>`;
+}
+function renderFamily(f){
+  var occ = OCC[f.occasion];
+  var checkedCount = f.gifts.filter(function(g){ return g.checked; }).length;
+  var html = `<button type="button" class="back" data-act="go-home">← Mes listes</button>
+  <section class="person-head">
+    <div class="person-head-top">
+      <div class="person-avatar big ${occ.cls}">👨‍👩‍👧‍👦</div>
+      <div>
+        <h1 class="person-title">${esc(f.name)}</h1>
+        <div class="person-meta"><span class="badge fam">👨‍👩‍👧‍👦 Liste famille</span><span class="badge ${occ.cls}">${occ.emoji} ${occ.label}</span>${f.date ? `<span class="date">📅 ${esc(fmtDate(f.date))}</span>` : ''}</div>
+      </div>
+    </div>
+    <p class="field-help" style="margin-top:12px">Coche les cadeaux que tu prends pour ${esc(f.name)}. Quand tu as fini, appuie sur « Renvoyer ce que j'ai pris » et envoie le code à Julu.</p>
+    <label class="field" style="margin-top:10px">
+      <span class="field-lbl">Ton prénom <em>pour que Julu sache qui a pris</em></span>
+      <input id="famMemberName" type="text" maxlength="30" placeholder="Ex. : Maman, Tonton Marc…" value="${esc(f.memberName)}" data-act="set-family-member" autocomplete="off">
+    </label>
+    <div class="person-head-tools">
+      <button type="button" class="btn btn-primary btn-sm" data-act="family-return">↩️ Renvoyer ce que j'ai pris</button>
+      <button type="button" class="btn btn-danger-soft btn-sm" data-act="family-delete">🗑️ Retirer</button>
+    </div>
+  </section>
+  <div class="section-head">
+    <h2 class="section-title">🎁 Les cadeaux</h2>
+    <span class="date">${checkedCount} coché${checkedCount > 1 ? 's' : ''} sur ${f.gifts.length}</span>
+  </div>`;
+  if(!f.gifts.length){
+    html += `<div class="empty small"><div class="empty-emoji">🛍️</div><h2>Pas de cadeau dans cette liste</h2><p>Demande à Julu de renvoyer un code famille à jour.</p></div>`;
+    return html;
+  }
+  f.gifts.forEach(function(g){
+    html += `<article class="gift ${g.checked ? 'bought' : ''}">
+      <div class="gift-top">
+        <label class="pick" title="Cocher si je le prends"><input type="checkbox" data-act="fam-check" data-id="${esc(g.id)}" ${g.checked ? 'checked' : ''} aria-label="Je prends ce cadeau"><span class="pick-box">✓</span></label>
+        <div class="gift-main">
+          <h3 class="gift-name">${esc(g.name)}</h3>
+          <div class="gift-price">${money(giftPrice(g))}</div>
+        </div>
+      </div>
+      ${g.checked ? `<div class="fam-by">✅ Pris${g.by ? ' par ' + esc(g.by) : ''}</div>` : ''}
+    </article>`;
+  });
   return html;
 }
 
@@ -1142,7 +1322,7 @@ function backupFilename(){
   return 'listes-cadeaux-julu-' + s + '.json';
 }
 function backupJson(){
-  return JSON.stringify({app: 'listes-cadeaux-julu', version: 1, exportedAt: new Date().toISOString(), people: state.people}, null, 2);
+  return JSON.stringify({app: 'listes-cadeaux-julu', version: 1, exportedAt: new Date().toISOString(), people: state.people, family: state.family}, null, 2);
 }
 function exportDownload(){
   var blob = new Blob([backupJson()], {type: 'application/json'});
@@ -1180,7 +1360,7 @@ function openBackupModal(){
       <button type="button" class="btn btn-soft btn-big btn-block" data-act="import-file">📥 Restaurer depuis un fichier</button>
       <input type="file" id="importInput" accept="application/json,.json,text/plain" hidden>
     </div>
-    <p class="field-help">Une sauvegarde remplace les listes du navigateur par celles du fichier. Un fichier de liste partagée (reçu d'une autre personne) s'ajoute à tes listes, avec les cadeaux « à acheter ».</p>`);
+    <p class="field-help">Une sauvegarde remplace les listes du navigateur par celles du fichier (listes famille comprises). Un fichier de liste partagée (reçu d'une autre personne) s'ajoute à tes listes, avec les cadeaux « à acheter ».</p>`);
   $('#importInput').addEventListener('change', handleImportFile);
 }
 function handleImportFile(e){
@@ -1399,7 +1579,13 @@ function openShareListModal(){
       <button type="button" class="btn ${canShareFile ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="share-list-download">⬇️ Télécharger la liste (.json)</button>
       <button type="button" class="btn btn-soft btn-big btn-block" data-act="share-list-link">🔗 Copier un lien pour cette liste</button>
     </div>
-    <p class="field-help">Le fichier garde les photos. Le lien est plus pratique dans un message, mais il ne garde pas les photos. Dans les deux cas, les cadeaux arrivent « à acheter » chez la personne qui reçoit.</p>`);
+    <p class="field-help">Le fichier garde les photos. Le lien est plus pratique dans un message, mais il ne garde pas les photos. Dans les deux cas, les cadeaux arrivent « à acheter » chez la personne qui reçoit.</p>
+    <h3 class="sub-title" style="margin-top:20px;font-size:18px">👨‍👩‍👧‍👦 La famille coche ce qu'elle a pris</h3>
+    <p class="field-help" style="margin-bottom:6px">Envoie un code famille. Chaque personne l'ouvre dans l'appli, coche les cadeaux qu'elle prend, puis te renvoie un code. Tu importes ce code et les cadeaux passent en « acheté ».</p>
+    <div class="backup-actions">
+      <button type="button" class="btn btn-primary btn-big btn-block" data-act="family-code">🔑 Envoyer le code famille</button>
+      <button type="button" class="btn btn-soft btn-big btn-block" data-act="family-receive">📥 Recevoir ce que la famille a coché</button>
+    </div>`);
 }
 function checkIncomingLink(){
   var h = location.hash || '';
@@ -1415,6 +1601,204 @@ function checkIncomingLink(){
   confirmDialog('🎁 Une liste partagée est arrivée !', `La liste de <strong>${esc(np.name)}</strong> (${OCC[np.occasion].emoji} ${OCC[np.occasion].label}${np.date ? ', ' + esc(fmtDate(np.date)) : ''}) avec ${count} cadeau${count > 1 ? 'x' : ''}. Tu veux l'ajouter à tes listes ?`, 'Oui, ajouter').then(function(ok){
     if(!ok) return;
     addSharedPerson(np);
+  });
+}
+
+/* ===== Listes famille : la famille coche ce qu'elle a pris ===== */
+var FAM_PREFIX = 'CJ-FAM1:';
+var RET_PREFIX = 'CJ-RET1:';
+function b64urlEnc(obj){
+  var bytes = new TextEncoder().encode(JSON.stringify(obj));
+  var bin = '';
+  for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlDec(str){
+  var b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+  while(b64.length % 4) b64 += '=';
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function extractCode(text){
+  var m = /CJ-(?:FAM1|RET1):[A-Za-z0-9_-]+/.exec(String(text || ''));
+  return m ? m[0] : '';
+}
+function familyCode(p){
+  if(!p.familyId) p.familyId = uid();
+  save();
+  var data = {k:'fam', v:1, f:p.familyId, n:p.name, o:p.occasion, d:p.date || '', g:p.gifts.map(function(g){ return {i:g.id, n:g.name, p:giftPrice(g)}; })};
+  return FAM_PREFIX + b64urlEnc(data);
+}
+function buildReturnCode(fam){
+  var ids = fam.gifts.filter(function(g){ return g.checked; }).map(function(g){ return g.id; });
+  return RET_PREFIX + b64urlEnc({k:'ret', v:1, f:fam.famId, pn:fam.name, n:(fam.memberName || '').trim() || 'La famille', it: ids});
+}
+function copyField(id, okMsg){
+  var el = $('#' + id); if(!el) return;
+  copyText(el.value).then(function(ok){
+    toast(ok ? okMsg : 'Copie impossible. Sélectionne le code et copie-le à la main.');
+  });
+}
+function openFamilyCodeModal(){
+  var p = getPerson(currentId); if(!p) return;
+  if(!p.gifts.length){ toast("Ajoute d'abord des cadeaux dans la liste"); return; }
+  var code = familyCode(p);
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">🔑 Code famille</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">Envoie ce code à la famille pour la liste de <strong>${esc(p.name)}</strong>. Chacun ouvre l'appli, appuie sur « J'ai reçu un code famille », colle le code et coche les cadeaux qu'il prend.</p>
+    <label class="field">
+      <span class="field-lbl">Le code famille</span>
+      <textarea id="famCode" class="msg-box" rows="4" readonly aria-label="Code famille">${esc(code)}</textarea>
+    </label>
+    <div class="modal-actions share-actions">
+      ${navigator.share ? '<button type="button" class="btn btn-primary btn-big btn-block" data-act="family-code-send">📤 Partager le code</button>' : ''}
+      <button type="button" class="btn ${navigator.share ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="family-code-copy">📋 Copier le code</button>
+    </div>
+    <p class="field-help">Le code contient les noms et les prix, pas les photos. Si tu ajoutes des cadeaux, renvoie un nouveau code : la liste des autres se met à jour sans effacer ce qu'ils ont coché.</p>`);
+}
+function shareFamilyCode(){
+  var p = getPerson(currentId); if(!p) return;
+  if(!navigator.share){ toast('Partage pas dispo ici : copie le code.'); return; }
+  var code = familyCode(p);
+  var msg = 'Coucou ! Pour la liste de ' + p.name + " 🎁 ouvre l'appli « Listes de cadeaux », appuie sur « J'ai reçu un code famille » et colle ce code. Tu pourras cocher les cadeaux que tu prends, puis me renvoyer un code.\n\n" + code;
+  navigator.share({title: 'Liste famille : ' + p.name, text: msg}).catch(function(err){
+    if(err && err.name === 'AbortError') return;
+    toast('Partage impossible. Le code est prêt : copie-le.');
+  });
+}
+function openFamilyReturnModal(){
+  var fam = getFamily(currentFamilyId); if(!fam) return;
+  var n = fam.gifts.filter(function(g){ return g.checked; }).length;
+  if(!n){ toast("Coche d'abord un cadeau que tu prends"); return; }
+  var code = buildReturnCode(fam);
+  var who = (fam.memberName || '').trim() || 'La famille';
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">↩️ Envoyer ce que j'ai pris</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead"><strong>${esc(who)}</strong> a coché ${n} cadeau${n > 1 ? 'x' : ''} pour <strong>${esc(fam.name)}</strong>. Envoie ce code à Julu : elle l'importe et les cadeaux passent en « acheté ».</p>
+    <label class="field">
+      <span class="field-lbl">Le code à envoyer</span>
+      <textarea id="famReturnCode" class="msg-box" rows="4" readonly aria-label="Code retour">${esc(code)}</textarea>
+    </label>
+    <div class="modal-actions share-actions">
+      ${navigator.share ? '<button type="button" class="btn btn-primary btn-big btn-block" data-act="family-return-send">📤 Envoyer le code</button>' : ''}
+      <button type="button" class="btn ${navigator.share ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="family-return-copy">📋 Copier le code</button>
+    </div>`);
+}
+function shareReturnCode(){
+  var fam = getFamily(currentFamilyId); if(!fam) return;
+  if(!navigator.share){ toast('Partage pas dispo ici : copie le code.'); return; }
+  var msg = "Coucou ! Voilà ce que j'ai pris pour " + fam.name + ' 🎁\n\n' + buildReturnCode(fam);
+  navigator.share({title: "Ce que j'ai pris pour " + fam.name, text: msg}).catch(function(err){
+    if(err && err.name === 'AbortError') return;
+    toast('Partage impossible. Le code est prêt : copie-le.');
+  });
+}
+function openCodeImportModal(){
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">📥 Recevoir un code</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">Colle ici un code reçu pour la famille : un <strong>code famille</strong> (pour cocher les cadeaux) ou un <strong>code retour</strong> (ce que quelqu'un a pris).</p>
+    <label class="field">
+      <span class="field-lbl">Le code reçu</span>
+      <textarea id="codeInput" class="msg-box" rows="5" placeholder="Colle le code ou le message reçu ici"></textarea>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-act="close-modal">Annuler</button>
+      <button type="button" class="btn btn-primary" data-act="code-import">Utiliser ce code</button>
+    </div>`);
+}
+function importFamilyCode(data){
+  var gifts = data.g.map(function(x){
+    x = x || {};
+    var price = Number(x.p);
+    return {id: String(x.i || uid()), name: String(x.n || 'Cadeau'), price: (isFinite(price) && price > 0) ? Math.round(price * 100) / 100 : 0};
+  });
+  var existing = null;
+  state.family.forEach(function(f){ if(f.famId === String(data.f)) existing = f; });
+  if(existing){
+    existing.name = String(data.n || existing.name);
+    existing.occasion = OCC[data.o] ? data.o : existing.occasion;
+    existing.date = typeof data.d === 'string' ? data.d : existing.date;
+    var oldById = {};
+    existing.gifts.forEach(function(g){ oldById[g.id] = g; });
+    existing.gifts = gifts.map(function(g){
+      var old = oldById[g.id];
+      if(old){ old.name = g.name; old.price = g.price; return old; }
+      return {id: g.id, name: g.name, price: g.price, checked: false, by: ''};
+    });
+    if(!save()) return;
+    view = 'family'; currentFamilyId = existing.famId; selection.clear(); closeModal(); render(); window.scrollTo(0, 0);
+    toast('Liste famille mise à jour ✅');
+    return;
+  }
+  var nf = normalizeFamily({famId: String(data.f), name: data.n, occasion: data.o, date: data.d, gifts: gifts});
+  state.family.push(nf);
+  if(!save()){ state.family.pop(); return; }
+  view = 'family'; currentFamilyId = nf.famId; selection.clear(); closeModal(); render(); window.scrollTo(0, 0);
+  toast('Liste famille ajoutée 🎁 Coche ce que tu prends !');
+}
+function applyReturnCode(data){
+  var items = Array.isArray(data.it) ? data.it : [];
+  var p = null;
+  state.people.forEach(function(x){ if(x.familyId && x.familyId === String(data.f)) p = x; });
+  if(!p){
+    var nm = String(data.pn || '').trim().toLowerCase();
+    state.people.forEach(function(x){ if(!p && nm && x.name.toLowerCase() === nm) p = x; });
+  }
+  if(!p){ toast('❌ Aucune liste ne correspond à ce code. Demande à la personne de renvoyer le code.'); return; }
+  var who = String(data.n || '').trim() || 'La famille';
+  var changed = 0, already = 0;
+  items.forEach(function(id){
+    var g = null;
+    p.gifts.forEach(function(x){ if(x.id === id) g = x; });
+    if(!g) return;
+    if(g.bought){ already++; return; }
+    g.bought = true; g.buyer = 'autre'; g.buyerName = who;
+    changed++;
+  });
+  if(!changed){
+    toast(already ? '✅ Déjà cochés par ' + who + ' (' + already + ')' : 'Rien de coché dans ce code.');
+    return;
+  }
+  if(!save()) return;
+  closeModal();
+  render();
+  toast(who + ' a pris ' + changed + ' cadeau' + (changed > 1 ? 'x' : '') + ' pour ' + p.name + ' ✅');
+}
+function useCode(){
+  var ta = $('#codeInput'); if(!ta) return;
+  var raw = ta.value;
+  if(!String(raw).trim()){ toast('Colle le code reçu'); return; }
+  var code = extractCode(raw);
+  if(!code){ toast("❌ Ce code n'est pas reconnu. Vérifie qu'il est complet."); return; }
+  var parsed = null;
+  try {
+    if(code.indexOf(FAM_PREFIX) === 0) parsed = {kind:'fam', data: b64urlDec(code.slice(FAM_PREFIX.length))};
+    else parsed = {kind:'ret', data: b64urlDec(code.slice(RET_PREFIX.length))};
+  } catch(e){ parsed = null; }
+  if(!parsed || !parsed.data){ toast("❌ Ce code n'est pas valide. Vérifie qu'il est complet."); return; }
+  if(parsed.kind === 'fam'){
+    if(parsed.data.k !== 'fam' || !parsed.data.f || !Array.isArray(parsed.data.g)){ toast("❌ Ce code famille n'est pas valide."); return; }
+    importFamilyCode(parsed.data);
+  } else {
+    if(parsed.data.k !== 'ret' || !parsed.data.f){ toast("❌ Ce code retour n'est pas valide."); return; }
+    applyReturnCode(parsed.data);
+  }
+}
+function deleteFamilyList(){
+  var fam = getFamily(currentFamilyId); if(!fam) return;
+  confirmDialog('Retirer cette liste ?', `La liste famille de <strong>${esc(fam.name)}</strong> va être retirée de cet appareil. Ce que tu as coché sera perdu ici.`, 'Oui, retirer', true).then(function(ok){
+    if(!ok) return;
+    state.family = state.family.filter(function(x){ return x.famId !== fam.famId; });
+    save(); view = 'home'; currentFamilyId = null; render(); window.scrollTo(0, 0);
+    toast('Liste famille retirée');
   });
 }
 
@@ -1439,6 +1823,23 @@ document.addEventListener('click', function(e){
     case 'share-list-file': shareListFile(); break;
     case 'share-list-download': downloadListFile(); break;
     case 'share-list-link': copyListLink(); break;
+    case 'family-code': openFamilyCodeModal(); break;
+    case 'family-code-send': shareFamilyCode(); break;
+    case 'family-code-copy': copyField('famCode', 'Code famille copié ✅'); break;
+    case 'family-receive': openCodeImportModal(); break;
+    case 'open-code-import': openCodeImportModal(); break;
+    case 'code-import': useCode(); break;
+    case 'open-family': {
+      var fid = el.dataset.id;
+      if(!getFamily(fid)) break;
+      currentFamilyId = fid; view = 'family'; selection.clear();
+      render(); window.scrollTo(0, 0);
+      break;
+    }
+    case 'family-return': openFamilyReturnModal(); break;
+    case 'family-return-send': shareReturnCode(); break;
+    case 'family-return-copy': copyField('famReturnCode', 'Code copié ✅ Envoie-le à Julu'); break;
+    case 'family-delete': deleteFamilyList(); break;
     case 'remind-person': openRemindModal(); break;
     case 'remind-download': downloadReminder(); break;
     case 'save-budget': saveBudget(); break;
@@ -1452,7 +1853,7 @@ document.addEventListener('click', function(e){
       render(); window.scrollTo(0, 0);
       break;
     }
-    case 'go-home': view = 'home'; currentId = null; selection.clear(); render(); window.scrollTo(0, 0); break;
+    case 'go-home': view = 'home'; currentId = null; currentFamilyId = null; selection.clear(); render(); window.scrollTo(0, 0); break;
     case 'new-gift': openGiftModal(null); break;
     case 'edit-gift': { var g = findGift(el.dataset.id); if(g) openGiftModal(g); break; }
     case 'delete-gift': deleteGift(el.dataset.id); break;
@@ -1506,13 +1907,29 @@ document.addEventListener('change', function(e){
     g.buyer = (el.value === 'moi' || el.value === 'autre') ? el.value : '';
     if(!g.buyer) g.buyerName = '';
     save(); render();
+  } else if(el.dataset.act === 'fam-check'){
+    var fam = getFamily(currentFamilyId); if(!fam) return;
+    var gf = null;
+    fam.gifts.forEach(function(x){ if(x.id === el.dataset.id) gf = x; });
+    if(!gf) return;
+    gf.checked = !!el.checked;
+    gf.by = gf.checked ? ((fam.memberName || '').trim() || 'La famille') : '';
+    save(); render();
   }
 });
 document.addEventListener('input', function(e){
   var el = e.target;
-  if(!el || !el.dataset || el.dataset.act !== 'set-buyer-name') return;
-  var g = findGift(el.dataset.id); if(!g) return;
-  g.buyerName = el.value; save();
+  if(!el || !el.dataset || !el.dataset.act) return;
+  if(el.dataset.act === 'set-buyer-name'){
+    var g = findGift(el.dataset.id); if(!g) return;
+    g.buyerName = el.value; save();
+  } else if(el.dataset.act === 'set-family-member'){
+    var fam = getFamily(currentFamilyId); if(!fam) return;
+    fam.memberName = el.value;
+    var who = fam.memberName.trim() || 'La famille';
+    fam.gifts.forEach(function(x){ if(x.checked) x.by = who; });
+    save();
+  }
 });
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape' && $('#modalRoot').innerHTML){ closeModal(); }
