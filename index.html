@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listes de cadeaux de Julu 🎁</title>
+<meta name="description" content="Les listes de cadeaux de Julu : Noël et anniversaires.">
+<meta name="theme-color" content="#b6d7fb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cadeaux Julu">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#23415f; --ink-soft:#54708f; --ink-title:#21456f;
+  --blue:#7fb2ea; --blue-dark:#3a6ea8; --blue-soft:#e1efff; --blue-line:#c9dff7;
+  --mint:#dcf5eb; --mint-ink:#24755b;
+  --peach:#ffe8da; --peach-ink:#a85a2c;
+  --butter:#fff6d6;
+  --shadow:0 6px 18px rgba(78,118,165,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eff6ff 0%,#f9fcff 45%);background-attachment:fixed;color:var(--ink);font-size:17px;line-height:1.45;min-height:100vh}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.app-header{background:linear-gradient(135deg,#b9d8fb 0%,#cfe6ff 55%,#e4f1ff 100%);color:#21456f;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;box-shadow:0 4px 14px rgba(127,178,234,.22)}
+.app-header-inner{max-width:680px;margin:0 auto}
+.app-title{font-size:23px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.app-sub{font-size:14px;font-weight:700;color:#3f6394;margin-top:2px}
+
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+body.has-propose .wrap{padding-bottom:200px}
+
+.section-title{font-size:24px;font-weight:900;color:var(--ink-title);margin:20px 0 10px;letter-spacing:-.01em;line-height:1.2}
+.sub-title{font-size:20px;font-weight:900;color:var(--ink-title);margin:22px 0 10px;line-height:1.2}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}
+.section-head .section-title{margin:0}
+.lead{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+
+.btn{border:none;cursor:pointer;font-weight:800;border-radius:16px;padding:12px 18px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.2;font-size:16px;color:var(--ink);background:#fff;transition:transform .08s ease, background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4}
+.btn-primary{background:linear-gradient(180deg,#c6dffb,#aacdf6);color:#1d4374;box-shadow:0 4px 12px rgba(127,178,234,.28)}
+.btn-soft{background:var(--blue-soft);color:var(--blue-dark)}
+.btn-ghost{background:#eef4fb;color:var(--ink-soft)}
+.btn-danger{background:#f6c5ba;color:#7a2c20}
+.btn-danger-soft{background:#fbe5e0;color:#9c3a2c}
+.btn-light{background:rgba(255,255,255,.25);color:#fff}
+.btn-sm{padding:8px 14px;min-height:42px;font-size:15px;border-radius:14px}
+.btn-big{min-height:54px;font-size:17px}
+.btn-block{width:100%}
+.icon-btn{border:none;background:#eef4fc;border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0;flex-shrink:0}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.badge.noel{background:#dcecff;color:#235a9e}
+.badge.anniv{background:var(--peach);color:var(--peach-ink)}
+.date{font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+.person-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
+.progress{height:10px;background:#e8f1fb;border-radius:999px;overflow:hidden;margin:12px 0 10px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#b0e5d3,#8ad6bc);border-radius:999px;transition:width .3s ease}
+.progress.big{height:14px}
+
+.mini-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.mini-card{background:#fff;border:2px solid var(--blue-line);border-radius:18px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.mini-card .mini-label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em}
+.mini-card .mini-value{display:block;font-size:18px;font-weight:900;margin-top:2px;overflow-wrap:anywhere}
+.mini-card.mint{background:var(--mint);border-color:#b3e6d2}
+.mini-card.peach{background:var(--peach);border-color:#ffd0b5}
+
+.person-card{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--blue-line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.person-card-top{display:flex;align-items:center;gap:12px}
+.person-avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--blue-soft);flex-shrink:0}
+.person-avatar.noel{background:#d6ecff}
+.person-avatar.anniv{background:var(--peach)}
+.person-avatar.big{width:64px;height:64px;font-size:34px;border-radius:20px}
+.person-card-info{flex:1;min-width:0}
+.person-name{display:block;font-size:21px;font-weight:900;color:var(--ink-title);line-height:1.2;overflow-wrap:anywhere}
+.chev{font-size:28px;color:#8fb3dd;font-weight:700;line-height:1}
+.person-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f4f9ff;border-radius:14px;padding:8px 10px}
+.person-totals .lbl{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);text-transform:uppercase}
+.person-totals strong{font-size:16.5px;font-weight:900;overflow-wrap:anywhere}
+strong.ok{color:var(--mint-ink)}
+strong.warn{color:var(--peach-ink)}
+.person-foot{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-soft);font-weight:700}
+
+.back{background:none;border:none;font-weight:800;color:var(--blue-dark);padding:10px 4px;margin:2px 0;cursor:pointer;font-size:16px;min-height:44px}
+.person-head{background:#fff;border:2px solid var(--blue-line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.person-head-top{display:flex;gap:12px;align-items:center}
+.person-title{font-size:27px;font-weight:900;margin:0;color:var(--ink-title);line-height:1.15;overflow-wrap:anywhere}
+.person-head-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.person-head-tools .btn{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:#fff;border:2px solid var(--blue-line);border-radius:18px;padding:10px 6px;text-align:center}
+.stat.mint{background:var(--mint);border-color:#b3e6d2}
+.stat.peach{background:var(--peach);border-color:#ffd0b5}
+.stat-lbl{display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.02em}
+.stat-val{display:block;font-size:19px;font-weight:900;margin-top:2px;overflow-wrap:anywhere}
+.hint{background:var(--butter);color:#6b5200;border-radius:14px;padding:9px 12px;font-size:14.5px;font-weight:600;margin:0 0 12px}
+
+.gift{background:#fff;border:2px solid var(--blue-line);border-radius:20px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .15s, background .15s}
+.gift.selected{border-color:var(--blue);background:#f3f9ff}
+.gift.bought{border-color:#c5eadd;background:#f6fcfa}
+.gift.bought .gift-name{color:#547a6b;text-decoration:line-through;text-decoration-thickness:2px}
+.gift-top{display:flex;gap:10px;align-items:center}
+.pick{position:relative;flex-shrink:0;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick-box{width:28px;height:28px;border-radius:9px;border:3px solid #8fb9ea;background:#fff;display:grid;place-items:center;color:transparent;font-weight:900;font-size:17px;transition:all .12s}
+.pick input:checked + .pick-box{background:#7fb2ea;border-color:#7fb2ea;color:#fff}
+.pick input:focus-visible + .pick-box{outline:3px solid #ffd166;outline-offset:2px}
+.thumb{flex-shrink:0;width:58px;height:58px;border-radius:14px;overflow:hidden;border:2px solid var(--blue-line);padding:0;background:#f0f7ff;cursor:pointer;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.placeholder{font-size:28px;cursor:default}
+.thumb.sm{width:52px;height:52px;border-radius:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gift-main{flex:1;min-width:0}
+.gift-name{margin:0;font-size:18px;font-weight:900;color:var(--ink-title);line-height:1.25;overflow-wrap:anywhere}
+.gift-price{font-size:16.5px;font-weight:900;color:var(--peach-ink);margin-top:2px}
+.gift-tools{display:flex;gap:2px;flex-shrink:0}
+.gift-link{display:block;margin-top:10px;font-size:14.5px;font-weight:700;color:var(--blue-dark);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#eef5ff;padding:7px 10px;border-radius:11px}
+.gift-note{margin-top:8px;font-size:15px;color:var(--ink-soft);background:#f6f9fd;border-radius:11px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gift-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.buy-toggle{flex:1;min-width:140px;min-height:44px;border-radius:14px;border:2px solid #bcd9fb;background:#f2f8ff;color:var(--ink-soft);font-weight:800;font-size:15px;cursor:pointer;padding:8px 12px}
+.buy-toggle.on{background:var(--mint);border-color:#8fd6bb;color:var(--mint-ink)}
+.buyer{display:flex}
+.buyer select{min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#fff;padding:8px 10px;font-weight:700;font-size:15px;color:var(--ink-soft);max-width:100%}
+.buyer-name{min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#fff;padding:8px 12px;font-weight:700;font-size:16px;flex:1;min-width:130px;color:var(--ink)}
+.form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-lbl{font-size:15px;font-weight:800;color:var(--ink-title)}
+.field-lbl em{font-weight:600;font-style:normal;color:var(--ink-soft);font-size:13px;margin-left:4px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field input[type=url],.field textarea{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;padding:12px 14px;font:inherit;font-size:16.5px;font-weight:600;color:var(--ink);outline:none}
+.field textarea{min-height:76px;resize:vertical;line-height:1.4}
+.field input:focus,.field textarea:focus,.buyer select:focus,.buyer-name:focus,.chip-add input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(63,134,224,.15)}
+.field-help{font-size:13.5px;color:var(--ink-soft);margin:2px 0 0}
+.field input.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.occ-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.occ-opt{position:relative;cursor:pointer}
+.occ-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.occ-opt span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border-radius:16px;border:2px solid var(--blue-line);background:#f8fbff;font-weight:800;font-size:16.5px;transition:all .12s;color:var(--ink-soft)}
+.occ-opt.noel input:checked + span{background:#d6ecff;border-color:var(--blue);color:#1c5fb8}
+.occ-opt.anniv input:checked + span{background:var(--peach);border-color:#f0a67a;color:var(--peach-ink)}
+.occ-opt input:focus-visible + span{outline:3px solid #ffd166;outline-offset:2px}
+.photo-draft{display:flex;flex-wrap:wrap;gap:8px}
+.draft-thumb{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;border:2px solid var(--blue-line)}
+.draft-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.draft-thumb button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(18,58,107,.85);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.draft-empty{font-size:14px;color:var(--ink-soft);background:#f4f9ff;border-radius:12px;padding:10px 12px;width:100%}
+.photo-add{position:relative;overflow:hidden}
+.photo-add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+.budget-box{background:#fff;border:2px solid var(--blue-line);border-radius:20px;padding:12px;margin-top:12px;box-shadow:var(--shadow)}
+.budget-box.over{border-color:#f2beb2;background:#fff8f5}
+.budget-row{display:flex;align-items:center;gap:8px}
+.budget-row label{font-weight:900;font-size:15px;color:var(--ink-title);white-space:nowrap}
+.budget-row input{flex:1;min-width:0;min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;padding:8px 12px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);outline:none}
+.budget-row input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(63,134,224,.15)}
+.budget-line{font-size:18px;font-weight:800;color:var(--ink-title);margin-top:10px}
+.budget-line strong{font-weight:900}
+.budget-bar{margin:8px 0 6px}
+.budget-bar.over span{background:linear-gradient(90deg,#f6bba8,#eb9d86)}
+.budget-alert{background:#fde7e2;color:#9c3a2c;font-weight:900;border-radius:12px;padding:8px 12px;font-size:15px;margin-top:6px}
+.budget-ok{background:var(--mint);color:var(--mint-ink);font-weight:800;border-radius:12px;padding:8px 12px;font-size:15px;margin-top:6px}
+.budget-help{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
+.person-budget{display:block;margin-top:8px;font-size:14px;font-weight:800;color:var(--blue-dark);background:#eef5ff;border-radius:11px;padding:6px 10px}
+.person-budget.over{background:#fde7e2;color:#9c3a2c}
+.remind-list{margin:0 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:var(--ink)}
+.remind-list li{background:#f4f9ff;border-radius:12px;padding:9px 12px;font-weight:600}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.seg-btn{min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;color:var(--ink-soft);font-weight:800;font-size:14.5px;cursor:pointer;padding:8px 10px}
+.seg-btn.on{background:#bcd9fb;border-color:#9dc4f0;color:#1f4c85}
+.per-msg{background:#f4f9ff;border:2px solid var(--blue-line);border-radius:18px;padding:10px;margin-bottom:10px}
+.per-msg-head{font-weight:900;color:var(--ink-title);font-size:16px;margin-bottom:6px}
+.per-msg .msg-box{min-height:150px;background:#fff}
+.per-msg-actions{display:flex;gap:8px;margin-top:8px}
+.per-msg-actions .btn{flex:1}
+.recap-budget-total{font-size:15px;font-weight:700;color:var(--ink-soft);margin:0 0 10px;background:#f4f9ff;border-radius:12px;padding:8px 12px}
+.recap-budget{background:#eef5ff;border:2px solid var(--blue-line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.recap-budget.over{background:#fff6f2;border-color:#f2beb2}
+.recap-budget .rb-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:900;color:var(--ink-title);font-size:16px}
+.recap-budget .rb-amt{white-space:nowrap}
+.recap-budget .rb-status{font-size:14px;font-weight:800;margin-top:2px}
+.recap-budget.over .rb-status{color:#9c3a2c}
+.recap-budget .rb-status.ok{color:var(--mint-ink)}
+
+.empty{background:#fff;border:2px dashed #b9d6f8;border-radius:24px;padding:26px 18px;text-align:center;margin-top:16px}
+.empty.small{padding:20px 14px;margin-top:4px}
+.empty-emoji{font-size:46px;line-height:1}
+.empty h2{font-size:21px;font-weight:900;margin:8px 0 6px;color:var(--ink-title)}
+.empty p{margin:0 0 16px;color:var(--ink-soft);font-size:16px}
+.empty .btn{width:100%}
+
+.recap-hero{background:#fff;border:2px solid var(--blue-line);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+.recap-total{text-align:center;padding:4px 0 12px}
+.recap-total .lbl{display:block;font-size:13.5px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em}
+.recap-total .val{display:block;font-size:36px;font-weight:900;color:var(--ink-title);line-height:1.1;margin-top:4px;overflow-wrap:anywhere}
+.recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recap-box{border-radius:18px;padding:12px 10px;text-align:center}
+.recap-box.mint{background:var(--mint)}
+.recap-box.peach{background:var(--peach)}
+.recap-box .lbl{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-soft)}
+.recap-box .val{display:block;font-size:22px;font-weight:900;margin-top:2px;overflow-wrap:anywhere}
+.recap-count{margin:12px 0 0;text-align:center;font-weight:700;color:var(--ink-soft);font-size:15.5px}
+.recap-person{background:#fff;border:2px solid var(--blue-line);border-radius:20px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.recap-person-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;padding:4px 2px 10px;text-align:left;color:var(--ink-title);min-height:44px}
+.recap-person-name{font-size:18.5px;font-weight:900;flex:1;overflow-wrap:anywhere}
+.recap-person-amt{font-weight:900;color:var(--peach-ink);font-size:16px;white-space:nowrap}
+.recap-item{display:flex;gap:8px;align-items:baseline;padding:8px 2px;border-top:1.5px solid #e6f0fb;font-size:15.5px}
+.recap-item-name{font-weight:700;flex:1;overflow-wrap:anywhere}
+.recap-item-price{font-weight:900;white-space:nowrap;color:var(--ink-title)}
+.recap-item-buyer{display:block;font-size:13.5px;color:var(--ink-soft);font-weight:600}
+.recap-all-done{background:var(--mint);border-radius:20px;padding:18px;text-align:center;font-weight:800;color:var(--mint-ink);font-size:17px}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;gap:4px;background:rgba(255,255,255,.97);border-top:2px solid var(--blue-line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tab{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:none;border-radius:16px;padding:6px 4px;font-size:13px;font-weight:800;color:var(--ink-soft);cursor:pointer}
+.tab-ico{font-size:22px;line-height:1.1}
+.tab.active{color:var(--blue-dark);background:var(--blue-soft)}
+
+.propose-bar{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;padding:0 10px}
+.propose-inner{max-width:680px;margin:0 auto;background:#fff;border:2px solid var(--blue-line);border-radius:20px;box-shadow:0 8px 24px rgba(47,108,190,.22);display:flex;align-items:center;gap:8px;padding:8px 10px}
+.propose-info{font-weight:900;color:var(--ink-title);font-size:15px;margin-right:auto;padding-left:4px}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,46,84,.5);backdrop-filter:blur(2px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(18,46,84,.25);-webkit-overflow-scrolling:touch}
+body.modal-open{overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.modal-title{font-size:22px;font-weight:900;margin:0;color:var(--ink-title);line-height:1.2}
+.modal-lead{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:130px}
+.modal-actions.share-actions{flex-direction:column;gap:10px}
+.modal-actions.share-actions .btn{width:100%;flex:none}
+.confirm-text{font-size:16.5px;margin:6px 0 4px;color:var(--ink)}
+.backup-actions{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--blue-line);background:#f8fbff;color:var(--ink-soft);font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip.on{background:#bcd9fb;border-color:#9dc4f0;color:#1f4c85}
+.chip.extra.on{background:#d6d0f5;border-color:#bdb4ea;color:#44387a}
+.chips-empty{font-size:14px;color:var(--ink-soft)}
+.chip-add{display:flex;gap:8px;margin-top:8px}
+.chip-add input{flex:1;min-width:0;min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;padding:8px 12px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);outline:none}
+.msg-box{width:100%;border-radius:16px;border:2px solid var(--blue-line);background:#f8fbff;padding:12px 14px;font:inherit;font-size:15.5px;line-height:1.45;min-height:190px;resize:vertical;outline:none;color:var(--ink)}
+
+.photo-backdrop{align-items:center;background:rgba(10,25,45,.88);padding:16px}
+.photo-viewer{position:relative;max-width:100%;width:640px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.photo-viewer img{max-width:100%;max-height:70vh;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.photo-viewer .close{position:absolute;top:-6px;right:0;background:rgba(255,255,255,.2);color:#fff;z-index:2}
+.photo-nav{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800}
+.photo-caption{color:#fff;font-weight:800;text-align:center;font-size:16px}
+
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#5479ad;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:90;box-shadow:0 8px 24px rgba(18,46,84,.3)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.has-propose #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
+@media (min-width:640px){
+  .modal-backdrop{align-items:center;padding:20px}
+  .modal{border-radius:26px;padding:22px}
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="app-title">🎁 Listes de cadeaux</div>
+    <div class="app-sub">Noël et anniversaires · les idées de Julu</div>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<div id="proposeBar" class="propose-bar" hidden></div>
+<nav class="tabbar" aria-label="Navigation">
+  <button class="tab" data-act="nav" data-nav="listes"><span class="tab-ico">🎁</span><span>Mes listes</span></button>
+  <button class="tab" data-act="nav" data-nav="recap"><span class="tab-ico">📊</span><span>Récap</span></button>
+  <button class="tab" data-act="nav" data-nav="backup"><span class="tab-ico">💾</span><span>Sauvegarde</span></button>
+</nav>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ===== Petits outils ===== */
+var STORAGE_KEY = 'julu-listes-cadeaux-v1';
+var OCC = {
+  noel: {label:'Noël', emoji:'🎄', cls:'noel'},
+  anniversaire: {label:'Anniversaire', emoji:'🎂', cls:'anniv'}
+};
+function $(s){ return document.querySelector(s); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var fmtMoney = new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR', minimumFractionDigits:0, maximumFractionDigits:2});
+function money(n){ return fmtMoney.format(isFinite(n) ? n : 0); }
+function fmtDate(iso){
+  if(!iso) return '';
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if(!m) return iso;
+  var d = new Date(+m[1], +m[2]-1, +m[3]);
+  try { return new Intl.DateTimeFormat('fr-FR', {day:'numeric', month:'long', year:'numeric'}).format(d); }
+  catch(e){ return iso; }
+}
+function fmtDateShort(iso){
+  if(!iso) return '';
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if(!m) return iso;
+  var d = new Date(+m[1], +m[2]-1, +m[3]);
+  var opts = {day:'numeric', month:'long'};
+  if(d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  try { return new Intl.DateTimeFormat('fr-FR', opts).format(d); }
+  catch(e){ return iso; }
+}
+function safeUrl(u){
+  u = String(u || '').trim();
+  if(/^https?:\/\//i.test(u)) return u;
+  if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(u)) return 'https://' + u;
+  return '#';
+}
+function prettyLink(u){
+  try { var x = new URL(safeUrl(u)); return x.hostname.replace(/^www\./, '') + (x.pathname !== '/' ? x.pathname : '') + (x.search || ''); }
+  catch(e){ return u; }
+}
+
+/* ===== Données ===== */
+function normalizeGift(g){
+  g = g || {};
+  var price = (typeof g.price === 'number' && isFinite(g.price)) ? Math.max(0, g.price) : (parseFloat(String(g.price).replace(',', '.')) || 0);
+  return {
+    id: String(g.id || uid()),
+    name: String(g.name || 'Cadeau'),
+    price: Math.round(price * 100) / 100,
+    link: typeof g.link === 'string' ? g.link : '',
+    note: typeof g.note === 'string' ? g.note : '',
+    photos: Array.isArray(g.photos) ? g.photos.filter(function(p){ return typeof p === 'string' && p.indexOf('data:image/') === 0; }) : [],
+    bought: !!g.bought,
+    buyer: (g.buyer === 'moi' || g.buyer === 'autre') ? g.buyer : '',
+    buyerName: typeof g.buyerName === 'string' ? g.buyerName : ''
+  };
+}
+function budgetNum(v){
+  var n = parseFloat(String(v == null ? '' : v).replace(',', '.'));
+  return (isFinite(n) && n > 0) ? Math.round(n * 100) / 100 : 0;
+}
+function normalizePerson(p){
+  p = p || {};
+  return {
+    id: String(p.id || uid()),
+    name: String(p.name || 'Sans nom'),
+    occasion: OCC[p.occasion] ? p.occasion : 'noel',
+    date: typeof p.date === 'string' ? p.date : '',
+    budget: budgetNum(p.budget),
+    gifts: Array.isArray(p.gifts) ? p.gifts.map(normalizeGift) : []
+  };
+}
+function normalizeState(d){
+  return { people: Array.isArray(d && d.people) ? d.people.map(normalizePerson) : [] };
+}
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return {people:[]};
+    return normalizeState(JSON.parse(raw));
+  } catch(e){ return {people:[]}; }
+}
+var state = loadState();
+var view = 'home';
+var currentId = null;
+var selection = new Set();
+var modalState = null;
+var shareState = null;
+var giftDraft = null;
+var modalCancel = null;
+
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+  catch(e){
+    toast("⚠️ Mémoire pleine : pas enregistré. Fais une sauvegarde puis enlève des photos.");
+    return false;
+  }
+}
+function getPerson(id){ for(var i=0;i<state.people.length;i++){ if(state.people[i].id === id) return state.people[i]; } return null; }
+function findGift(id){
+  var p = getPerson(currentId); if(!p) return null;
+  for(var i=0;i<p.gifts.length;i++){ if(p.gifts[i].id === id) return p.gifts[i]; }
+  return null;
+}
+function giftPrice(g){ var n = Number(g.price); return (isFinite(n) && n > 0) ? n : 0; }
+function totals(gifts){
+  var t = {total:0, bought:0, remaining:0, unboughtCount:0, count:gifts.length};
+  gifts.forEach(function(g){
+    var p = giftPrice(g); t.total += p;
+    if(g.bought) t.bought += p; else t.unboughtCount++;
+  });
+  t.remaining = t.total - t.bought;
+  return t;
+}
+function allTotals(){
+  var t = {total:0, bought:0, remaining:0, unboughtCount:0, count:0};
+  state.people.forEach(function(p){
+    var x = totals(p.gifts);
+    t.total += x.total; t.bought += x.bought; t.unboughtCount += x.unboughtCount; t.count += x.count;
+  });
+  t.remaining = t.total - t.bought;
+  return t;
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+/* ===== Affichage ===== */
+function render(){
+  if(view === 'person'){
+    var p = getPerson(currentId);
+    if(!p){ view = 'home'; currentId = null; selection.clear(); }
+    else {
+      var keep = [];
+      selection.forEach(function(id){ if(p.gifts.some(function(g){ return g.id === id && !g.bought; })) keep.push(id); });
+      selection = new Set(keep);
+    }
+  } else {
+    selection.clear();
+  }
+  var html = '';
+  if(view === 'home') html = renderHome();
+  else if(view === 'person') html = renderPerson(getPerson(currentId));
+  else if(view === 'recap') html = renderRecap();
+  $('#app').innerHTML = html;
+  document.querySelectorAll('.tab').forEach(function(b){
+    var on = (b.dataset.nav === 'listes' && view !== 'recap') || (b.dataset.nav === 'recap' && view === 'recap');
+    b.classList.toggle('active', on);
+  });
+  updateProposeBar();
+}
+
+function updateProposeBar(){
+  var bar = $('#proposeBar');
+  var p = (view === 'person') ? getPerson(currentId) : null;
+  if(p && selection.size > 0){
+    var n = selection.size;
+    bar.innerHTML = `<div class="propose-inner">
+      <span class="propose-info">${n} cadeau${n > 1 ? 'x' : ''} coché${n > 1 ? 's' : ''}</span>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="clear-selection">Annuler</button>
+      <button type="button" class="btn btn-primary btn-sm" data-act="open-share">📨 Proposer</button>
+    </div>`;
+    bar.hidden = false;
+    document.body.classList.add('has-propose');
+  } else {
+    bar.hidden = true; bar.innerHTML = '';
+    document.body.classList.remove('has-propose');
+  }
+}
+
+function renderHome(){
+  if(state.people.length === 0){
+    return `<section class="empty">
+      <div class="empty-emoji">🎁</div>
+      <h2>Pas encore de liste !</h2>
+      <p>Crée une liste pour chaque personne : Noël, anniversaire… et ajoute tes idées de cadeaux.</p>
+      <button type="button" class="btn btn-primary btn-big" data-act="new-person">＋ Créer une première liste</button>
+    </section>`;
+  }
+  var t = allTotals();
+  var html = `<div class="mini-totals">
+    <div class="mini-card"><span class="mini-label">Prévu</span><span class="mini-value">${money(t.total)}</span></div>
+    <div class="mini-card mint"><span class="mini-label">Acheté</span><span class="mini-value">${money(t.bought)}</span></div>
+    <div class="mini-card peach"><span class="mini-label">Reste</span><span class="mini-value">${money(t.remaining)}</span></div>
+  </div>
+  <div class="section-head">
+    <h2 class="section-title">🎁 Mes listes</h2>
+    <button type="button" class="btn btn-primary btn-sm" data-act="new-person">＋ Personne</button>
+  </div>
+  <div class="cards">`;
+  state.people.forEach(function(p){ html += renderPersonCard(p); });
+  html += `</div>
+  <button type="button" class="btn btn-soft btn-big btn-block" data-act="new-person">＋ Ajouter une personne</button>`;
+  return html;
+}
+
+function renderPersonCard(p){
+  var occ = OCC[p.occasion];
+  var t = totals(p.gifts);
+  var pct = t.total > 0 ? Math.min(100, Math.round(t.bought / t.total * 100)) : 0;
+  var budget = budgetNum(p.budget);
+  var over = (budget > 0 && t.total > budget) ? t.total - budget : 0;
+  var left = budget - t.total;
+  return `<button type="button" class="person-card" data-act="open-person" data-id="${p.id}">
+    <span class="person-card-top">
+      <span class="person-avatar ${occ.cls}">${occ.emoji}</span>
+      <span class="person-card-info">
+        <span class="person-name">${esc(p.name)}</span>
+        <span class="person-meta"><span class="badge ${occ.cls}">${occ.emoji} ${occ.label}</span>${p.date ? `<span class="date">📅 ${esc(fmtDate(p.date))}</span>` : ''}</span>
+      </span>
+      <span class="chev">›</span>
+    </span>
+    <span class="progress"><span style="width:${pct}%"></span></span>
+    <span class="person-totals">
+      <span><span class="lbl">Total</span><strong>${money(t.total)}</strong></span>
+      <span><span class="lbl">Acheté</span><strong class="ok">${money(t.bought)}</strong></span>
+      <span><span class="lbl">Reste</span><strong class="warn">${money(t.remaining)}</strong></span>
+    </span>
+    ${budget > 0 ? `<span class="person-budget ${over > 0 ? 'over' : ''}">💰 ${money(t.total)} sur ${money(budget)}${over > 0 ? ' · ⚠️ dépassé de ' + money(over) : (left > 0 ? ' · reste ' + money(left) : ' · pile poil')}</span>` : ''}
+    <span class="person-foot">${t.count} cadeau${t.count > 1 ? 'x' : ''} · ${t.unboughtCount} à acheter</span>
+  </button>`;
+}
+
+function renderBudgetBox(p, t){
+  var budget = budgetNum(p.budget);
+  var over = (budget > 0 && t.total > budget) ? t.total - budget : 0;
+  var left = budget - t.total;
+  var html = `<section class="budget-box ${over > 0 ? 'over' : ''}">
+    <div class="budget-row">
+      <label for="budgetInput">💰 Budget max :</label>
+      <input id="budgetInput" type="number" inputmode="decimal" step="1" min="0" placeholder="Pas de max" value="${budget > 0 ? esc(String(budget)) : ''}" aria-label="Budget maximum pour ${esc(p.name)}">
+      <button type="button" class="btn btn-soft btn-sm" data-act="save-budget">OK</button>
+    </div>`;
+  if(budget > 0){
+    var pctB = Math.min(100, Math.round(t.total / budget * 100));
+    html += `<div class="budget-line"><strong>${money(t.total)}</strong> sur <strong>${money(budget)}</strong></div>
+      <div class="progress budget-bar ${over > 0 ? 'over' : ''}"><span style="width:${pctB}%"></span></div>
+      ${over > 0 ? `<div class="budget-alert">⚠️ Tu dépasses ton budget de ${money(over)} !</div>` : `<div class="budget-ok">✅ Dans le budget · ${left > 0 ? 'il reste ' + money(left) : 'pile poil !'}</div>`}`;
+  } else {
+    html += `<p class="budget-help">Mets un montant pour fixer un budget max. Tu verras « X € sur Y € » et une alerte si tu dépasses.</p>`;
+  }
+  html += `</section>`;
+  return html;
+}
+
+function renderPerson(p){
+  var occ = OCC[p.occasion];
+  var t = totals(p.gifts);
+  var pct = t.total > 0 ? Math.min(100, Math.round(t.bought / t.total * 100)) : 0;
+  var html = `<button type="button" class="back" data-act="go-home">← Toutes mes listes</button>
+  <section class="person-head">
+    <div class="person-head-top">
+      <div class="person-avatar big ${occ.cls}">${occ.emoji}</div>
+      <div>
+        <h1 class="person-title">${esc(p.name)}</h1>
+        <div class="person-meta"><span class="badge ${occ.cls}">${occ.emoji} ${occ.label}</span>${p.date ? `<span class="date">📅 ${esc(fmtDate(p.date))}</span>` : ''}</div>
+      </div>
+    </div>
+    <div class="person-head-tools">
+      <button type="button" class="btn btn-soft btn-sm" data-act="edit-person">✏️ Renommer</button>
+      <button type="button" class="btn btn-soft btn-sm" data-act="share-list">📤 Partager la liste</button>
+      ${p.date ? '<button type="button" class="btn btn-soft btn-sm" data-act="remind-person">🔔 Me rappeler</button>' : ''}
+      <button type="button" class="btn btn-danger-soft btn-sm" data-act="delete-person">🗑️ Supprimer</button>
+    </div>
+  </section>
+  <section class="stats">
+    <div class="stat"><span class="stat-lbl">Total</span><span class="stat-val">${money(t.total)}</span></div>
+    <div class="stat mint"><span class="stat-lbl">Acheté</span><span class="stat-val">${money(t.bought)}</span></div>
+    <div class="stat peach"><span class="stat-lbl">Reste</span><span class="stat-val">${money(t.remaining)}</span></div>
+  </section>
+  <div class="progress big"><span style="width:${pct}%"></span></div>
+  ${renderBudgetBox(p, t)}
+  <div class="section-head">
+    <h2 class="section-title">🎁 Les cadeaux</h2>
+    <button type="button" class="btn btn-primary btn-sm" data-act="new-gift">＋ Cadeau</button>
+  </div>`;
+  if(p.gifts.length === 0){
+    html += `<div class="empty small">
+      <div class="empty-emoji">🛍️</div>
+      <h2>Aucun cadeau pour l'instant</h2>
+      <p>Ajoute une première idée : un nom, un prix, une photo…</p>
+      <button type="button" class="btn btn-primary" data-act="new-gift">＋ Ajouter un cadeau</button>
+    </div>`;
+    return html;
+  }
+  if(p.gifts.some(function(g){ return !g.bought; })){
+    html += `<p class="hint">💡 Coche les cadeaux que tu veux proposer à quelqu'un, puis appuie sur « Proposer ».</p>`;
+  }
+  html += `<div class="gifts">`;
+  p.gifts.forEach(function(g){ html += renderGift(g); });
+  html += `</div>
+  <button type="button" class="btn btn-soft btn-big btn-block" data-act="new-gift">＋ Ajouter un cadeau</button>`;
+  return html;
+}
+
+function renderGift(g){
+  var sel = selection.has(g.id);
+  var photo = g.photos[0];
+  var url = safeUrl(g.link);
+  var html = `<article class="gift ${g.bought ? 'bought' : ''} ${sel ? 'selected' : ''}">
+    <div class="gift-top">
+      ${g.bought ? '' : `<label class="pick" title="Cocher pour proposer"><input type="checkbox" data-act="pick-gift" data-id="${g.id}" ${sel ? 'checked' : ''} aria-label="Choisir ce cadeau pour le proposer"><span class="pick-box">✓</span></label>`}
+      ${photo ? `<button type="button" class="thumb" data-act="view-photo" data-gift="${g.id}" data-index="0" aria-label="Voir la photo"><img src="${photo}" alt=""></button>` : `<div class="thumb placeholder">🎁</div>`}
+      <div class="gift-main">
+        <h3 class="gift-name">${esc(g.name)}</h3>
+        <div class="gift-price">${money(giftPrice(g))}</div>
+      </div>
+      <div class="gift-tools">
+        <button type="button" class="icon-btn" data-act="edit-gift" data-id="${g.id}" aria-label="Modifier le cadeau">✏️</button>
+        <button type="button" class="icon-btn" data-act="delete-gift" data-id="${g.id}" aria-label="Supprimer le cadeau">🗑️</button>
+      </div>
+    </div>
+    ${g.link && url !== '#' ? `<a class="gift-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(prettyLink(g.link))}</a>` : ''}
+    ${g.note ? `<div class="gift-note">📝 ${esc(g.note)}</div>` : ''}
+    ${g.photos.length > 1 ? `<div class="thumbs">${g.photos.map(function(ph, i){ return `<button type="button" class="thumb sm" data-act="view-photo" data-gift="${g.id}" data-index="${i}" aria-label="Voir la photo ${i + 1}"><img src="${ph}" alt=""></button>`; }).join('')}</div>` : ''}
+    <div class="gift-controls">
+      <button type="button" class="buy-toggle ${g.bought ? 'on' : ''}" data-act="toggle-bought" data-id="${g.id}">${g.bought ? '✅ Acheté' : '⬜ À acheter'}</button>
+      <label class="buyer">
+        <span class="sr-only">Qui l'achète ?</span>
+        <select data-act="set-buyer" data-id="${g.id}">
+          <option value="" ${g.buyer === '' ? 'selected' : ''}>Qui l'achète ?</option>
+          <option value="moi" ${g.buyer === 'moi' ? 'selected' : ''}>Moi</option>
+          <option value="autre" ${g.buyer === 'autre' ? 'selected' : ''}>Quelqu'un d'autre</option>
+        </select>
+      </label>
+      ${g.buyer === 'autre' ? `<input class="buyer-name" type="text" data-act="set-buyer-name" data-id="${g.id}" value="${esc(g.buyerName)}" placeholder="Son prénom" maxlength="40" aria-label="Prénom de la personne qui achète">` : ''}
+    </div>
+  </article>`;
+  return html;
+}
+
+function renderRecapBudgets(){
+  var budgeted = state.people.filter(function(p){ return budgetNum(p.budget) > 0; });
+  if(!budgeted.length){
+    return `<h3 class="sub-title">💰 Budgets</h3>
+      <p class="recap-budget-total">Aucun budget max réglé pour l'instant. Tu peux en mettre un dans chaque liste.</p>`;
+  }
+  var sumBudget = 0, sumTotal = 0, overCount = 0;
+  budgeted.forEach(function(p){
+    var b = budgetNum(p.budget), t = totals(p.gifts);
+    sumBudget += b; sumTotal += t.total;
+    if(t.total > b) overCount++;
+  });
+  var rest = sumBudget - sumTotal;
+  var html = `<h3 class="sub-title">💰 Budgets, personne par personne</h3>
+    <p class="recap-budget-total">${overCount > 0
+      ? `⚠️ <strong>${overCount}</strong> budget${overCount > 1 ? 's' : ''} dépassé${overCount > 1 ? 's' : ''} · total : <strong>${money(sumTotal)}</strong> sur <strong>${money(sumBudget)}</strong>`
+      : `Total : <strong>${money(sumTotal)}</strong> sur <strong>${money(sumBudget)}</strong> · ${rest > 0 ? 'il reste ' + money(rest) : 'pile poil'}`}</p>`;
+  budgeted.forEach(function(p){
+    var b = budgetNum(p.budget), t = totals(p.gifts);
+    var over = t.total > b ? t.total - b : 0;
+    var left = b - t.total;
+    html += `<div class="recap-budget ${over > 0 ? 'over' : ''}">
+      <div class="rb-top"><span>${OCC[p.occasion].emoji} ${esc(p.name)}</span><span class="rb-amt">${money(t.total)} sur ${money(b)}</span></div>
+      <div class="rb-status ${over > 0 ? '' : 'ok'}">${over > 0 ? '⚠️ Dépassé de ' + money(over) : (left > 0 ? '✅ Il reste ' + money(left) : '✅ Pile poil !')}</div>
+    </div>`;
+  });
+  return html;
+}
+
+function buyerText(g){
+  if(g.buyer === 'moi') return '👤 À acheter par moi';
+  if(g.buyer === 'autre') return '👤 À acheter par ' + (g.buyerName.trim() || "quelqu'un d'autre");
+  return '❓ Acheteur pas encore choisi';
+}
+
+function renderRecap(){
+  if(state.people.length === 0){
+    return `<h2 class="section-title">📊 Récapitulatif</h2>
+      <div class="empty"><div class="empty-emoji">📊</div><h2>Rien à compter pour l'instant</h2><p>Crée une liste de cadeaux et le récap s'affichera ici tout seul.</p><button type="button" class="btn btn-primary" data-act="new-person">＋ Ajouter une personne</button></div>`;
+  }
+  var t = allTotals();
+  var pct = t.total > 0 ? Math.min(100, Math.round(t.bought / t.total * 100)) : 0;
+  var html = `<h2 class="section-title">📊 Récapitulatif</h2>
+  <p class="lead">Toutes tes listes, tous cadeaux confondus.</p>
+  <section class="recap-hero">
+    <div class="recap-total"><span class="lbl">Total de tous les cadeaux</span><span class="val">${money(t.total)}</span></div>
+    <div class="recap-grid">
+      <div class="recap-box mint"><span class="lbl">Déjà dépensé</span><span class="val">${money(t.bought)}</span></div>
+      <div class="recap-box peach"><span class="lbl">Reste à mettre</span><span class="val">${money(t.remaining)}</span></div>
+    </div>
+    <div class="progress big"><span style="width:${pct}%"></span></div>
+    <p class="recap-count">${t.unboughtCount === 0 ? '🎉 Tout est acheté, bravo !' : `🛒 Il reste <strong>${t.unboughtCount}</strong> cadeau${t.unboughtCount > 1 ? 'x' : ''} à acheter sur ${t.count}.`}</p>
+  </section>`;
+  html += renderRecapBudgets();
+  html += `<h3 class="sub-title">🛒 Reste à acheter, personne par personne</h3>`;
+  var any = false;
+  state.people.forEach(function(p){
+    var rest = p.gifts.filter(function(g){ return !g.bought; });
+    if(!rest.length) return;
+    any = true;
+    var amount = rest.reduce(function(s, g){ return s + giftPrice(g); }, 0);
+    html += `<section class="recap-person">
+      <button type="button" class="recap-person-head" data-act="open-person" data-id="${p.id}">
+        <span class="recap-person-name">${OCC[p.occasion].emoji} ${esc(p.name)}</span>
+        <span class="recap-person-amt">${money(amount)}</span>
+        <span class="chev">›</span>
+      </button>
+      ${rest.map(function(g){ return `<div class="recap-item"><div class="recap-item-name">${esc(g.name)}<span class="recap-item-buyer">${buyerText(g)}</span></div><span class="recap-item-price">${money(giftPrice(g))}</span></div>`; }).join('')}
+    </section>`;
+  });
+  if(!any) html += `<div class="recap-all-done">🎉 Tout est acheté pour tout le monde !</div>`;
+  return html;
+}
+
+/* ===== Fenêtres (modales) ===== */
+function openModal(html){
+  modalCancel = null;
+  $('#modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  document.body.classList.add('modal-open');
+}
+function closeModal(){
+  var c = modalCancel; modalCancel = null;
+  $('#modalRoot').innerHTML = '';
+  document.body.classList.remove('modal-open');
+  modalState = null; shareState = null; giftDraft = null;
+  if(c){ try { c(); } catch(e){} }
+}
+function confirmDialog(title, text, okLabel, danger){
+  return new Promise(function(resolve){
+    openModal(`<div class="modal-head"><h2 class="modal-title">${esc(title)}</h2></div>
+      <p class="confirm-text">${text}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cf-no">Annuler</button>
+        <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="cf-yes">${esc(okLabel)}</button>
+      </div>`);
+    var done = false;
+    function finish(v){ if(done) return; done = true; modalCancel = null; closeModal(); resolve(v); }
+    $('#cf-no').onclick = function(){ finish(false); };
+    $('#cf-yes').onclick = function(){ finish(true); };
+    modalCancel = function(){ finish(false); };
+  });
+}
+
+/* ===== Liste d'une personne : créer / renommer / supprimer ===== */
+function openPersonModal(person){
+  var editing = !!person;
+  var p = person || {name:'', occasion:'noel', date:''};
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">${editing ? '✏️ Modifier la liste' : '👤 Nouvelle personne'}</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <form id="personForm" class="form" novalidate>
+      <label class="field">
+        <span class="field-lbl">Son nom ou prénom</span>
+        <input id="pf-name" type="text" maxlength="40" placeholder="Ex. : Maman, Léa, Papa…" value="${esc(p.name)}" autocomplete="off">
+      </label>
+      <div class="field">
+        <span class="field-lbl">Quelle occasion ?</span>
+        <div class="occ-pick">
+          <label class="occ-opt noel"><input type="radio" name="pf-occ" value="noel" ${p.occasion === 'noel' ? 'checked' : ''}><span>🎄 Noël</span></label>
+          <label class="occ-opt anniv"><input type="radio" name="pf-occ" value="anniversaire" ${p.occasion === 'anniversaire' ? 'checked' : ''}><span>🎂 Anniversaire</span></label>
+        </div>
+      </div>
+      <label class="field">
+        <span class="field-lbl">La date (si tu la connais) <em>facultatif</em></span>
+        <input id="pf-date" type="date" value="${esc(p.date)}">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-act="close-modal">Annuler</button>
+        <button type="submit" class="btn btn-primary">${editing ? 'Enregistrer' : 'Créer la liste'}</button>
+      </div>
+    </form>`);
+  $('#personForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nameEl = $('#pf-name');
+    var name = nameEl.value.trim();
+    if(!name){ shake(nameEl); toast('Écris un nom pour cette personne'); return; }
+    var checked = document.querySelector('input[name="pf-occ"]:checked');
+    var occ = checked ? checked.value : 'noel';
+    var date = $('#pf-date').value || '';
+    if(editing){
+      person.name = name; person.occasion = occ; person.date = date;
+      save(); closeModal(); toast('Liste modifiée ✅'); render();
+    } else {
+      var np = {id: uid(), name: name, occasion: occ, date: date, gifts: []};
+      state.people.push(np); save(); closeModal();
+      view = 'person'; currentId = np.id; selection.clear();
+      render(); window.scrollTo(0, 0);
+    }
+  });
+  $('#pf-name').addEventListener('input', function(){ this.classList.remove('shake'); });
+  setTimeout(function(){ var el = $('#pf-name'); if(el) el.focus({preventScroll:true}); }, 80);
+}
+function shake(el){
+  if(!el) return;
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); el.focus();
+}
+function deletePerson(){
+  var p = getPerson(currentId); if(!p) return;
+  confirmDialog('Supprimer cette liste ?', `La liste de <strong>${esc(p.name)}</strong> et ses ${p.gifts.length} cadeau${p.gifts.length > 1 ? 'x' : ''} vont être supprimés pour de bon.`, 'Oui, supprimer', true).then(function(ok){
+    if(!ok) return;
+    state.people = state.people.filter(function(x){ return x.id !== p.id; });
+    save(); view = 'home'; currentId = null; selection.clear(); render(); window.scrollTo(0, 0);
+    toast('Liste supprimée');
+  });
+}
+
+/* ===== Cadeaux ===== */
+function renderPhotoDraft(){
+  var box = $('#photoDraft'); if(!box || !giftDraft) return;
+  if(!giftDraft.photos.length){ box.innerHTML = '<div class="draft-empty">Aucune photo pour l\'instant.</div>'; return; }
+  box.innerHTML = giftDraft.photos.map(function(src, i){
+    return `<div class="draft-thumb"><img src="${src}" alt="Photo ${i + 1}"><button type="button" data-act="photo-remove" data-index="${i}" aria-label="Enlever la photo">✕</button></div>`;
+  }).join('');
+}
+function openGiftModal(gift){
+  var editing = !!gift;
+  var g = gift || {name:'', price:'', link:'', note:'', photos:[]};
+  giftDraft = {photos: (g.photos || []).slice(), editingId: editing ? g.id : null};
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">${editing ? '✏️ Modifier le cadeau' : '🎁 Nouveau cadeau'}</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <form id="giftForm" class="form" novalidate>
+      <label class="field">
+        <span class="field-lbl">Nom du cadeau</span>
+        <input id="gf-name" type="text" maxlength="80" placeholder="Ex. : Écharpe en laine" value="${esc(g.name)}" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-lbl">Prix estimé (en €) <em>facultatif</em></span>
+        <input id="gf-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex. : 25" value="${(g.price === '' || g.price == null) ? '' : esc(String(g.price))}">
+      </label>
+      <label class="field">
+        <span class="field-lbl">Lien vers le cadeau <em>facultatif</em></span>
+        <input id="gf-link" type="url" inputmode="url" placeholder="https://…" value="${esc(g.link)}" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-lbl">Une note <em>facultatif</em></span>
+        <textarea id="gf-note" rows="2" maxlength="400" placeholder="Couleur, taille, magasin, idée…">${esc(g.note)}</textarea>
+      </label>
+      <div class="field">
+        <span class="field-lbl">Photos du cadeau <em>facultatif</em></span>
+        <div id="photoDraft" class="photo-draft"></div>
+        <label class="btn btn-soft btn-block photo-add">📷 Ajouter une photo<input id="gf-photos" type="file" accept="image/*" multiple></label>
+        <p class="field-help" id="photoHelp">Plusieurs photos, c'est possible. Maximum 8 par cadeau.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-act="close-modal">Annuler</button>
+        <button type="submit" class="btn btn-primary">${editing ? 'Enregistrer' : 'Ajouter le cadeau'}</button>
+      </div>
+    </form>`);
+  renderPhotoDraft();
+  $('#gf-name').addEventListener('input', function(){ this.classList.remove('shake'); });
+  $('#gf-photos').addEventListener('change', async function(e){
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if(!files.length || !giftDraft) return;
+    var help = $('#photoHelp');
+    if(help) help.textContent = '⏳ Traitement des photos…';
+    for(var i = 0; i < files.length; i++){
+      if(!giftDraft) break;
+      if(giftDraft.photos.length >= 8){ toast('Maximum 8 photos par cadeau'); break; }
+      try {
+        var data = await compressImage(files[i]);
+        if(giftDraft) giftDraft.photos.push(data);
+      } catch(err){ toast('Impossible de lire une photo'); }
+    }
+    if(help) help.textContent = "Plusieurs photos, c'est possible. Maximum 8 par cadeau.";
+    renderPhotoDraft();
+  });
+  $('#giftForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!giftDraft) return;
+    var nameEl = $('#gf-name');
+    var name = nameEl.value.trim();
+    if(!name){ shake(nameEl); toast('Donne un nom au cadeau'); return; }
+    var priceRaw = String($('#gf-price').value || '').trim().replace(',', '.');
+    var price = parseFloat(priceRaw);
+    if(!isFinite(price) || price < 0) price = 0;
+    price = Math.round(price * 100) / 100;
+    var link = $('#gf-link').value.trim();
+    var note = $('#gf-note').value.trim();
+    var photos = giftDraft.photos.slice();
+    var p = getPerson(currentId); if(!p) return;
+    var before = JSON.stringify(state);
+    var editingId = giftDraft.editingId;
+    if(editingId){
+      var gg = p.gifts.filter(function(x){ return x.id === editingId; })[0];
+      if(!gg) return;
+      gg.name = name; gg.price = price; gg.link = link; gg.note = note; gg.photos = photos;
+    } else {
+      p.gifts.unshift({id: uid(), name: name, price: price, link: link, note: note, photos: photos, bought: false, buyer: '', buyerName: ''});
+    }
+    if(!save()){
+      state = normalizeState(JSON.parse(before));
+      toast("⚠️ Mémoire pleine : pas enregistré. Enlève une photo ou fais une sauvegarde.");
+      return;
+    }
+    closeModal();
+    toast(editingId ? 'Cadeau modifié ✅' : 'Cadeau ajouté 🎁');
+    render();
+  });
+}
+function compressImage(file){
+  return new Promise(function(resolve, reject){
+    if(!file || !/^image\//.test(file.type || '')){ reject(new Error('not image')); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var MAX = 900;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var scale = Math.min(1, MAX / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        var data = c.toDataURL('image/jpeg', 0.72);
+        URL.revokeObjectURL(url);
+        resolve(data);
+      } catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('image')); };
+    img.src = url;
+  });
+}
+function deleteGift(id){
+  var p = getPerson(currentId); if(!p) return;
+  var g = findGift(id); if(!g) return;
+  confirmDialog('Supprimer ce cadeau ?', `<strong>${esc(g.name)}</strong> va être retiré de la liste de ${esc(p.name)}.`, 'Oui, supprimer', true).then(function(ok){
+    if(!ok) return;
+    p.gifts = p.gifts.filter(function(x){ return x.id !== id; });
+    selection.delete(id); save(); render(); toast('Cadeau supprimé');
+  });
+}
+
+/* ===== Visionneuse de photos ===== */
+function openPhotoViewer(giftId, index){
+  var g = findGift(giftId); if(!g || !g.photos.length) return;
+  modalCancel = null; shareState = null; giftDraft = null;
+  modalState = {type:'photo', giftId: giftId, index: Math.max(0, Math.min(g.photos.length - 1, index))};
+  document.body.classList.add('modal-open');
+  renderPhotoViewer();
+}
+function renderPhotoViewer(){
+  if(!modalState || modalState.type !== 'photo') return;
+  var g = findGift(modalState.giftId);
+  if(!g || !g.photos.length){ closeModal(); return; }
+  var i = Math.max(0, Math.min(g.photos.length - 1, modalState.index));
+  modalState.index = i;
+  $('#modalRoot').innerHTML = `<div class="modal-backdrop photo-backdrop">
+    <div class="photo-viewer">
+      <button type="button" class="icon-btn close" data-act="close-modal" aria-label="Fermer">✕</button>
+      <img src="${g.photos[i]}" alt="${esc(g.name)}">
+      ${g.photos.length > 1 ? `<div class="photo-nav"><button type="button" class="btn btn-light btn-sm" data-act="photo-prev" ${i === 0 ? 'disabled' : ''}>‹</button><span>${i + 1} / ${g.photos.length}</span><button type="button" class="btn btn-light btn-sm" data-act="photo-next" ${i === g.photos.length - 1 ? 'disabled' : ''}>›</button></div>` : ''}
+      <div class="photo-caption">${esc(g.name)}</div>
+    </div>
+  </div>`;
+}
+
+/* ===== Proposer les cadeaux à quelqu'un ===== */
+function buildShareMessage(p, gifts, recipients){
+  var occPhrase = (p.occasion === 'noel') ? `les cadeaux de Noël de ${p.name}` : `l'anniversaire de ${p.name}`;
+  var head;
+  if(recipients.length === 0) head = 'Coucou !';
+  else if(recipients.length === 1) head = `Coucou ${recipients[0]} !`;
+  else if(recipients.length === 2) head = `Coucou ${recipients[0]} et ${recipients[1]} !`;
+  else head = `Coucou ${recipients.slice(0, -1).join(', ')} et ${recipients[recipients.length - 1]} !`;
+  var lines = [head, ''];
+  var dateTxt = p.date ? ` (${fmtDateShort(p.date)})` : '';
+  lines.push(`Je cherche des idées pour ${occPhrase}${dateTxt}. Voici ce qui n'est pas encore acheté :`);
+  lines.push('');
+  gifts.forEach(function(g){
+    var price = giftPrice(g);
+    lines.push(`• ${g.name}${price > 0 ? ' — ' + money(price) : ''}`);
+    var url = safeUrl(g.link);
+    if(g.link && url !== '#') lines.push(`  🔗 ${url}`);
+    if(g.note) lines.push(`  📝 ${g.note.replace(/\s*\n\s*/g, ' ')}`);
+  });
+  lines.push('');
+  lines.push("Si un cadeau te tente, dis-le-moi vite pour qu'on n'offre pas deux fois la même chose 😊");
+  return lines.join('\n');
+}
+function shareRecipients(){
+  var names = [];
+  if(!shareState) return names;
+  var owner = getPerson(shareState.personId);
+  state.people.forEach(function(x){
+    if(owner && x.id === owner.id) return;
+    if(shareState.chosen.has(x.id)) names.push(x.name);
+  });
+  shareState.extras.forEach(function(n){ names.push(n); });
+  return names;
+}
+function renderShareChips(){
+  var box = $('#sharePeople'); if(!box || !shareState) return;
+  var owner = getPerson(shareState.personId);
+  var others = state.people.filter(function(x){ return !owner || x.id !== owner.id; });
+  var html = '';
+  if(others.length === 0) html += '<span class="chips-empty">Aucune autre personne dans l\'appli. Ajoute un prénom ci-dessous.</span>';
+  others.forEach(function(x){
+    var on = shareState.chosen.has(x.id);
+    html += `<button type="button" class="chip ${on ? 'on' : ''}" data-act="share-toggle-person" data-id="${x.id}">${on ? '✓ ' : ''}${esc(x.name)}</button>`;
+  });
+  shareState.extras.forEach(function(name, i){
+    html += `<button type="button" class="chip on extra" data-act="share-remove-extra" data-index="${i}" title="Retirer">${esc(name)} ✕</button>`;
+  });
+  box.innerHTML = html;
+}
+function refreshShareMessages(force){
+  if(!shareState) return;
+  var p = getPerson(shareState.personId); if(!p) return;
+  var gifts = p.gifts.filter(function(g){ return !g.bought && selection.has(g.id); });
+  var names = shareRecipients();
+  if(names.length < 2) shareState.mode = 'group';
+  if(shareState.mode === 'each'){
+    if(force || shareState.msgs.length !== names.length){
+      shareState.msgs = names.map(function(name){
+        return {name: name, text: buildShareMessage(p, gifts, [name])};
+      });
+    }
+  } else if(force || !shareState.message){
+    shareState.message = buildShareMessage(p, gifts, names);
+  }
+  renderShareArea();
+}
+function renderShareArea(){
+  var box = $('#shareArea'); if(!box || !shareState) return;
+  var names = shareRecipients();
+  var canShare = !!navigator.share;
+  var html = '';
+  if(names.length >= 2){
+    html += `<div class="seg" role="group" aria-label="Type de message">
+      <button type="button" class="seg-btn ${shareState.mode === 'group' ? 'on' : ''}" data-act="share-mode" data-mode="group">👥 Message groupé</button>
+      <button type="button" class="seg-btn ${shareState.mode === 'each' ? 'on' : ''}" data-act="share-mode" data-mode="each">👤 Un message par personne</button>
+    </div>`;
+  }
+  if(shareState.mode === 'each'){
+    html += `<p class="field-help" style="margin-bottom:8px">Un message prêt pour chaque personne. Tu peux les modifier avant de les envoyer.</p>`;
+    shareState.msgs.forEach(function(m, i){
+      html += `<div class="per-msg">
+        <div class="per-msg-head">Pour ${esc(m.name)}</div>
+        <textarea class="msg-box" data-per-msg="${i}" rows="7" aria-label="Message pour ${esc(m.name)}">${esc(m.text)}</textarea>
+        <div class="per-msg-actions">
+          ${canShare ? `<button type="button" class="btn btn-primary btn-sm" data-act="share-send-one" data-index="${i}">📤 Partager</button>` : ''}
+          <button type="button" class="btn btn-soft btn-sm" data-act="share-copy-one" data-index="${i}">📋 Copier</button>
+        </div>
+      </div>`;
+    });
+  } else {
+    html += `<textarea id="share-message" class="msg-box" rows="9" aria-label="Le message">${esc(shareState.message)}</textarea>
+      <div class="modal-actions share-actions">
+        ${canShare ? '<button type="button" class="btn btn-primary btn-big btn-block" data-act="share-send">📤 Partager</button>' : ''}
+        <button type="button" class="btn ${canShare ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="share-copy">📋 Copier le texte</button>
+      </div>
+      ${canShare ? '' : '<p class="field-help">Le partage direct n\'est pas dispo sur ce navigateur : copie le texte et colle-le dans tes messages.</p>'}`;
+  }
+  box.innerHTML = html;
+}
+function copyOneMessage(i){
+  var m = shareState && shareState.msgs[i]; if(!m) return;
+  copyText(m.text).then(function(ok){
+    toast(ok ? 'Message pour ' + m.name + ' copié ✅' : 'Copie impossible. Sélectionne le texte et copie-le à la main.');
+  });
+}
+function shareSendOne(i){
+  var m = shareState && shareState.msgs[i]; if(!m) return;
+  if(!navigator.share){ copyOneMessage(i); return; }
+  navigator.share({title: 'Idées de cadeaux pour ' + m.name, text: m.text}).catch(function(err){
+    if(err && err.name === 'AbortError') return;
+    toast('Partage impossible ici. Le texte est prêt : copie-le.');
+  });
+}
+function addShareName(){
+  if(!shareState) return;
+  var inp = $('#share-name'); if(!inp) return;
+  var name = inp.value.trim(); if(!name) return;
+  var owner = getPerson(shareState.personId);
+  var existing = state.people.filter(function(x){ return (!owner || x.id !== owner.id) && x.name.toLowerCase() === name.toLowerCase(); })[0];
+  if(existing){ shareState.chosen.add(existing.id); }
+  else if(!shareState.extras.some(function(n){ return n.toLowerCase() === name.toLowerCase(); })){ shareState.extras.push(name); }
+  inp.value = '';
+  renderShareChips(); refreshShareMessages(true);
+}
+function copyText(text){
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+  } catch(e){}
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch(e){ return false; }
+}
+function copyShare(){
+  var ta = $('#share-message'); if(!ta) return;
+  copyText(ta.value).then(function(ok){
+    toast(ok ? 'Texte copié ✅ Colle-le dans tes messages' : 'Copie impossible. Sélectionne le texte et copie-le à la main.');
+  });
+}
+function shareSend(){
+  var ta = $('#share-message'); if(!ta) return;
+  var text = ta.value;
+  if(!navigator.share){ copyShare(); return; }
+  navigator.share({title: 'Idées de cadeaux', text: text}).catch(function(err){
+    if(err && err.name === 'AbortError') return;
+    toast('Partage impossible ici. Le texte est prêt : copie-le.');
+  });
+}
+function openShareModal(){
+  var p = getPerson(currentId); if(!p) return;
+  var gifts = p.gifts.filter(function(g){ return !g.bought && selection.has(g.id); });
+  if(!gifts.length){ toast("Coche d'abord au moins un cadeau"); return; }
+  shareState = {personId: p.id, chosen: new Set(), extras: [], mode: 'group', message: '', msgs: []};
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">📨 Proposer des cadeaux</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">${gifts.length} cadeau${gifts.length > 1 ? 'x' : ''} pour <strong>${esc(p.name)}</strong>.</p>
+    <div class="field">
+      <span class="field-lbl">À qui tu les proposes ?</span>
+      <div id="sharePeople" class="chips"></div>
+      <div class="chip-add">
+        <input id="share-name" type="text" maxlength="30" placeholder="Ajouter un prénom…" autocomplete="off" aria-label="Ajouter un prénom">
+        <button type="button" class="btn btn-soft btn-sm" id="share-add">Ajouter</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-lbl">Le message (tu peux le modifier)</span>
+      <div id="shareArea"></div>
+    </div>`);
+  renderShareChips();
+  var area = $('#shareArea');
+  area.addEventListener('input', function(e){
+    if(!shareState) return;
+    var t = e.target;
+    if(t.id === 'share-message'){ shareState.message = t.value; }
+    else if(t.dataset && t.dataset.perMsg != null && shareState.msgs[+t.dataset.perMsg]){ shareState.msgs[+t.dataset.perMsg].text = t.value; }
+  });
+  $('#share-add').addEventListener('click', addShareName);
+  $('#share-name').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addShareName(); } });
+  refreshShareMessages(true);
+}
+
+/* ===== Sauvegarde et restauration ===== */
+function backupFilename(){
+  var d = new Date();
+  var s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return 'listes-cadeaux-julu-' + s + '.json';
+}
+function backupJson(){
+  return JSON.stringify({app: 'listes-cadeaux-julu', version: 1, exportedAt: new Date().toISOString(), people: state.people}, null, 2);
+}
+function exportDownload(){
+  var blob = new Blob([backupJson()], {type: 'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = backupFilename();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast('Sauvegarde téléchargée ✅');
+}
+function canShareBackupFile(){
+  try { return !!(navigator.canShare && window.File && navigator.canShare({files: [new File(['{}'], 'test.json', {type: 'application/json'})]})); }
+  catch(e){ return false; }
+}
+function exportShare(){
+  try {
+    var file = new File([backupJson()], backupFilename(), {type: 'application/json'});
+    if(navigator.canShare && navigator.canShare({files: [file]})){
+      navigator.share({files: [file], title: 'Sauvegarde listes de cadeaux'}).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        toast('Partage impossible. Utilise le téléchargement.');
+      });
+    } else { toast('Partage de fichier pas dispo : utilise le téléchargement.'); }
+  } catch(e){ toast('Partage impossible. Utilise le téléchargement.'); }
+}
+function openBackupModal(){
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">💾 Sauvegarde</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">Tes listes sont gardées <strong>dans ce navigateur, sur ce téléphone</strong>. Garde une copie pour ne rien perdre.</p>
+    <div class="backup-actions">
+      <button type="button" class="btn btn-primary btn-big btn-block" data-act="export-download">⬇️ Télécharger la sauvegarde</button>
+      ${canShareBackupFile() ? '<button type="button" class="btn btn-soft btn-big btn-block" data-act="export-share">📤 Partager la sauvegarde</button>' : ''}
+      <button type="button" class="btn btn-soft btn-big btn-block" data-act="import-file">📥 Restaurer depuis un fichier</button>
+      <input type="file" id="importInput" accept="application/json,.json,text/plain" hidden>
+    </div>
+    <p class="field-help">Une sauvegarde remplace les listes du navigateur par celles du fichier. Un fichier de liste partagée (reçu d'une autre personne) s'ajoute à tes listes, avec les cadeaux « à acheter ».</p>`);
+  $('#importInput').addEventListener('change', handleImportFile);
+}
+function handleImportFile(e){
+  var input = e.target;
+  var file = input.files && input.files[0];
+  input.value = '';
+  if(!file) return;
+  file.text().then(function(text){
+    var data = JSON.parse(text);
+    if(data && data.person && typeof data.person === 'object'){ return importSharedList(data.person); }
+    if(!data || !Array.isArray(data.people)) throw new Error('bad');
+    var next = normalizeState(data);
+    return confirmDialog('Restaurer cette sauvegarde ?', `Le fichier contient <strong>${next.people.length}</strong> liste${next.people.length > 1 ? 's' : ''}. Les listes actuelles (${state.people.length}) seront remplacées.`, 'Oui, restaurer').then(function(ok){
+      if(!ok) return;
+      var before = state;
+      state = next;
+      if(!save()){ state = before; toast('⚠️ Sauvegarde trop lourde pour ce navigateur.'); return; }
+      view = 'home'; currentId = null; selection.clear(); closeModal(); render(); window.scrollTo(0, 0);
+      toast('Sauvegarde restaurée ✅');
+    });
+  }).catch(function(){
+    toast('❌ Fichier illisible. Choisis une sauvegarde ou une liste de cette appli.');
+  });
+}
+
+/* ===== Budget max ===== */
+function saveBudget(){
+  var p = getPerson(currentId); if(!p) return;
+  var inp = $('#budgetInput'); if(!inp) return;
+  var raw = String(inp.value || '').trim().replace(',', '.');
+  var v = parseFloat(raw);
+  p.budget = (isFinite(v) && v > 0) ? Math.round(v * 100) / 100 : 0;
+  if(!save()) return;
+  var t = totals(p.gifts);
+  if(p.budget > 0 && t.total > p.budget){ toast('⚠️ Budget enregistré, mais tu le dépasses de ' + money(t.total - p.budget) + ' !'); }
+  else if(p.budget > 0){ toast('Budget enregistré ✅ ' + money(t.total) + ' sur ' + money(p.budget)); }
+  else { toast('Budget max retiré'); }
+  render();
+}
+
+/* ===== Rappel dans le calendrier du téléphone ===== */
+function icsEscape(s){
+  return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+function slug(s){
+  var out = String(s).toLowerCase();
+  if(out.normalize) out = out.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return out.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'liste';
+}
+function buildIcs(p){
+  var ymd = p.date.replace(/-/g, '');
+  var occ = OCC[p.occasion];
+  var what = p.occasion === 'noel' ? 'Noël de ' + p.name : "l'anniversaire de " + p.name;
+  var title = occ.emoji + ' ' + (p.occasion === 'noel' ? 'Noël de ' : 'Anniversaire de ') + p.name;
+  var desc = 'Penser aux cadeaux pour ' + what + ". Ouvre l'appli « Listes de cadeaux » pour voir la liste.";
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Listes de cadeaux de Julu//FR',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:julu-cadeaux-' + p.id + '-' + ymd + '@local',
+    'DTSTAMP:' + stamp,
+    'DTSTART:' + ymd + 'T090000',
+    'DTEND:' + ymd + 'T093000',
+    'SUMMARY:' + icsEscape(title),
+    'DESCRIPTION:' + icsEscape(desc),
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEscape('Plus que 15 jours avant ' + what + ' 🎁'),
+    'TRIGGER:-P15D',
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEscape("C'est demain : " + what + ' 🎁'),
+    'TRIGGER:-P1D',
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEscape("C'est aujourd'hui : " + what + ' 🎁'),
+    'TRIGGER:PT0S',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  return lines.join('\r\n') + '\r\n';
+}
+function openRemindModal(){
+  var p = getPerson(currentId); if(!p) return;
+  if(!p.date){ toast("Ajoute d'abord une date pour avoir un rappel"); return; }
+  var what = p.occasion === 'noel' ? 'Noël de ' + p.name : "l'anniversaire de " + p.name;
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">🔔 Me rappeler</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">Pour <strong>${esc(what)}</strong>, le <strong>${esc(fmtDate(p.date))}</strong>.</p>
+    <ul class="remind-list">
+      <li>📅 Un rendez-vous est créé pour le 9 h, le jour de la date.</li>
+      <li>🔔 Ton calendrier te prévient 15 jours avant, la veille et le jour même.</li>
+      <li>💡 Après le téléchargement, ouvre le fichier pour l'ajouter à ton agenda.</li>
+    </ul>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-act="close-modal">Annuler</button>
+      <button type="button" class="btn btn-primary" data-act="remind-download">📅 Créer le rappel</button>
+    </div>`);
+}
+function downloadReminder(){
+  var p = getPerson(currentId); if(!p || !p.date) return;
+  try {
+    var blob = new Blob([buildIcs(p)], {type: 'text/calendar;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'rappel-' + slug(p.name) + '-' + p.date + '.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    closeModal();
+    toast("Rappel téléchargé 📅 Ouvre le fichier pour l'ajouter à ton agenda");
+  } catch(e){ toast('Impossible de créer le rappel sur ce navigateur.'); }
+}
+
+/* ===== Partager une liste (fichier ou lien) et l'importer ===== */
+function listShareFilename(p){ return 'liste-' + slug(p.name) + '.json'; }
+function listShareJson(p){
+  return JSON.stringify({app: 'listes-cadeaux-julu', kind: 'liste', version: 1, exportedAt: new Date().toISOString(), person: {name: p.name, occasion: p.occasion, date: p.date, budget: budgetNum(p.budget), gifts: p.gifts}}, null, 2);
+}
+function downloadListFile(){
+  var p = getPerson(currentId); if(!p) return;
+  var blob = new Blob([listShareJson(p)], {type: 'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = listShareFilename(p);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast('Fichier de la liste téléchargé ✅');
+}
+function shareListFile(){
+  var p = getPerson(currentId); if(!p) return;
+  try {
+    var file = new File([listShareJson(p)], listShareFilename(p), {type: 'application/json'});
+    if(navigator.canShare && navigator.canShare({files: [file]})){
+      navigator.share({files: [file], title: 'Liste de cadeaux : ' + p.name}).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        toast('Partage impossible. Utilise le téléchargement.');
+      });
+    } else { toast('Partage de fichier pas dispo : utilise le téléchargement.'); }
+  } catch(e){ toast('Partage impossible. Utilise le téléchargement.'); }
+}
+function encodeShareLink(p){
+  function make(includePhotos){
+    var copy = {
+      name: p.name, occasion: p.occasion, date: p.date, budget: budgetNum(p.budget),
+      gifts: p.gifts.map(function(g){ return {name: g.name, price: g.price, link: g.link, note: g.note, photos: includePhotos ? g.photos : []}; })
+    };
+    var json = JSON.stringify({app: 'listes-cadeaux-julu', kind: 'liste', v: 1, person: copy});
+    var bytes = new TextEncoder().encode(json);
+    var bin = '';
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    var b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '#liste=' + b64;
+  }
+  var withPhotos = make(true);
+  var hasPhotos = p.gifts.some(function(g){ return g.photos && g.photos.length; });
+  if(withPhotos.length <= 6000) return {url: withPhotos, withPhotos: true, hasPhotos: hasPhotos};
+  return {url: make(false), withPhotos: false, hasPhotos: hasPhotos};
+}
+function decodeShareLink(str){
+  var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  while(b64.length % 4) b64 += '=';
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var json = new TextDecoder().decode(bytes);
+  var data = JSON.parse(json);
+  if(!data || data.kind !== 'liste' || !data.person || typeof data.person !== 'object') throw new Error('bad');
+  return data.person;
+}
+function copyListLink(){
+  var p = getPerson(currentId); if(!p) return;
+  var res = encodeShareLink(p);
+  copyText(res.url).then(function(ok){
+    if(!ok){ toast('Copie impossible sur ce navigateur.'); return; }
+    if(res.hasPhotos && !res.withPhotos) toast('Lien copié ✅ (sans les photos : trop lourdes pour un lien)');
+    else toast('Lien copié ✅ Envoie-le à la personne');
+  });
+}
+function addSharedPerson(src){
+  var np = normalizePerson(src);
+  np.id = uid();
+  np.gifts = np.gifts.map(function(g){ g.id = uid(); g.bought = false; g.buyer = ''; g.buyerName = ''; return g; });
+  state.people.push(np);
+  if(!save()){ state.people.pop(); return false; }
+  view = 'person'; currentId = np.id; selection.clear(); closeModal(); render(); window.scrollTo(0, 0);
+  toast('Liste ajoutée 🎁');
+  return true;
+}
+function importSharedList(src){
+  var np = normalizePerson(src);
+  var count = np.gifts.length;
+  return confirmDialog('Ajouter cette liste ?', `Le fichier contient la liste de <strong>${esc(np.name)}</strong> (${OCC[np.occasion].emoji} ${OCC[np.occasion].label}) avec ${count} cadeau${count > 1 ? 'x' : ''}. Elle va s'ajouter à tes listes, avec les cadeaux « à acheter ».`, 'Oui, ajouter').then(function(ok){
+    if(!ok) return;
+    addSharedPerson(np);
+  });
+}
+function openShareListModal(){
+  var p = getPerson(currentId); if(!p) return;
+  var canShareFile = canShareBackupFile();
+  openModal(`<div class="modal-head">
+      <h2 class="modal-title">📤 Partager la liste</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="modal-lead">Envoie la liste de <strong>${esc(p.name)}</strong> à quelqu'un qui a l'appli. Cette personne pourra l'ajouter à ses listes.</p>
+    <div class="backup-actions">
+      ${canShareFile ? '<button type="button" class="btn btn-primary btn-big btn-block" data-act="share-list-file">📤 Envoyer le fichier de la liste</button>' : ''}
+      <button type="button" class="btn ${canShareFile ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="share-list-download">⬇️ Télécharger la liste (.json)</button>
+      <button type="button" class="btn btn-soft btn-big btn-block" data-act="share-list-link">🔗 Copier un lien pour cette liste</button>
+    </div>
+    <p class="field-help">Le fichier garde les photos. Le lien est plus pratique dans un message, mais il ne garde pas les photos. Dans les deux cas, les cadeaux arrivent « à acheter » chez la personne qui reçoit.</p>`);
+}
+function checkIncomingLink(){
+  var h = location.hash || '';
+  if(h.indexOf('#liste=') !== 0) return;
+  var raw = h.slice(7);
+  try { history.replaceState(null, '', location.pathname + location.search); }
+  catch(e){ location.hash = ''; }
+  var person;
+  try { person = decodeShareLink(raw); }
+  catch(e){ toast("Ce lien de liste n'est pas valide."); return; }
+  var np = normalizePerson(person);
+  var count = np.gifts.length;
+  confirmDialog('🎁 Une liste partagée est arrivée !', `La liste de <strong>${esc(np.name)}</strong> (${OCC[np.occasion].emoji} ${OCC[np.occasion].label}${np.date ? ', ' + esc(fmtDate(np.date)) : ''}) avec ${count} cadeau${count > 1 ? 'x' : ''}. Tu veux l'ajouter à tes listes ?`, 'Oui, ajouter').then(function(ok){
+    if(!ok) return;
+    addSharedPerson(np);
+  });
+}
+
+/* ===== Boutons et actions ===== */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(t && t.classList && t.classList.contains('modal-backdrop')){ closeModal(); return; }
+  var el = t && t.closest ? t.closest('[data-act]') : null;
+  if(!el) return;
+  var act = el.dataset.act;
+  switch(act){
+    case 'close-modal': closeModal(); break;
+    case 'nav': {
+      var nav = el.dataset.nav;
+      if(nav === 'backup'){ openBackupModal(); break; }
+      view = (nav === 'recap') ? 'recap' : 'home';
+      currentId = null; selection.clear();
+      render(); window.scrollTo(0, 0);
+      break;
+    }
+    case 'share-list': openShareListModal(); break;
+    case 'share-list-file': shareListFile(); break;
+    case 'share-list-download': downloadListFile(); break;
+    case 'share-list-link': copyListLink(); break;
+    case 'remind-person': openRemindModal(); break;
+    case 'remind-download': downloadReminder(); break;
+    case 'save-budget': saveBudget(); break;
+    case 'new-person': openPersonModal(null); break;
+    case 'edit-person': { var p = getPerson(currentId); if(p) openPersonModal(p); break; }
+    case 'delete-person': deletePerson(); break;
+    case 'open-person': {
+      var id = el.dataset.id;
+      if(!getPerson(id)) break;
+      currentId = id; view = 'person'; selection.clear();
+      render(); window.scrollTo(0, 0);
+      break;
+    }
+    case 'go-home': view = 'home'; currentId = null; selection.clear(); render(); window.scrollTo(0, 0); break;
+    case 'new-gift': openGiftModal(null); break;
+    case 'edit-gift': { var g = findGift(el.dataset.id); if(g) openGiftModal(g); break; }
+    case 'delete-gift': deleteGift(el.dataset.id); break;
+    case 'toggle-bought': {
+      var gb = findGift(el.dataset.id); if(!gb) break;
+      gb.bought = !gb.bought; save(); render();
+      break;
+    }
+    case 'view-photo': openPhotoViewer(el.dataset.gift, +el.dataset.index || 0); break;
+    case 'photo-prev': if(modalState && modalState.type === 'photo'){ modalState.index = Math.max(0, modalState.index - 1); renderPhotoViewer(); } break;
+    case 'photo-next': if(modalState && modalState.type === 'photo'){ modalState.index = modalState.index + 1; renderPhotoViewer(); } break;
+    case 'clear-selection': selection.clear(); render(); break;
+    case 'open-share': openShareModal(); break;
+    case 'photo-remove': if(giftDraft){ giftDraft.photos.splice(+el.dataset.index, 1); renderPhotoDraft(); } break;
+    case 'share-toggle-person': {
+      if(!shareState) break;
+      if(shareState.chosen.has(el.dataset.id)) shareState.chosen['delete'](el.dataset.id);
+      else shareState.chosen.add(el.dataset.id);
+      renderShareChips(); refreshShareMessages(true);
+      break;
+    }
+    case 'share-remove-extra': {
+      if(!shareState) break;
+      shareState.extras.splice(+el.dataset.index, 1);
+      renderShareChips(); refreshShareMessages(true);
+      break;
+    }
+    case 'share-mode': {
+      if(!shareState) break;
+      shareState.mode = (el.dataset.mode === 'each') ? 'each' : 'group';
+      refreshShareMessages(true);
+      break;
+    }
+    case 'share-send': shareSend(); break;
+    case 'share-copy': copyShare(); break;
+    case 'share-send-one': shareSendOne(+el.dataset.index); break;
+    case 'share-copy-one': copyOneMessage(+el.dataset.index); break;
+    case 'export-download': exportDownload(); break;
+    case 'export-share': exportShare(); break;
+    case 'import-file': { var inp = $('#importInput'); if(inp) inp.click(); break; }
+  }
+});
+document.addEventListener('change', function(e){
+  var el = e.target;
+  if(!el || !el.dataset || !el.dataset.act) return;
+  if(el.dataset.act === 'pick-gift'){
+    if(el.checked) selection.add(el.dataset.id); else selection['delete'](el.dataset.id);
+    render();
+  } else if(el.dataset.act === 'set-buyer'){
+    var g = findGift(el.dataset.id); if(!g) return;
+    g.buyer = (el.value === 'moi' || el.value === 'autre') ? el.value : '';
+    if(!g.buyer) g.buyerName = '';
+    save(); render();
+  }
+});
+document.addEventListener('input', function(e){
+  var el = e.target;
+  if(!el || !el.dataset || el.dataset.act !== 'set-buyer-name') return;
+  var g = findGift(el.dataset.id); if(!g) return;
+  g.buyerName = el.value; save();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && $('#modalRoot').innerHTML){ closeModal(); }
+  if(e.key === 'Enter' && e.target && e.target.id === 'budgetInput'){ e.preventDefault(); saveBudget(); }
+});
+
+/* ===== Petit plus : manifeste pour "Ajouter à l'écran d'accueil" ===== */
+try {
+  var icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E";
+  var manifest = {
+    name: 'Listes de cadeaux de Julu', short_name: 'Cadeaux Julu',
+    start_url: location.href.split('#')[0], display: 'standalone',
+    background_color: '#eff6ff', theme_color: '#b6d7fb',
+    icons: [{src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any'}]
+  };
+  var link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'}));
+  document.head.appendChild(link);
+} catch(e){}
+
+/* ===== Démarrage ===== */
+render();
+checkIncomingLink();
+
+})();
+</script>
+</body>
+</html>
