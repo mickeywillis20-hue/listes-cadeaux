@@ -270,6 +270,21 @@ body.has-propose #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .fam-by{margin-top:10px;font-size:14px;font-weight:800;color:var(--mint-ink);background:var(--mint);border-radius:11px;padding:6px 10px;display:inline-block}
 .home-codes{margin-top:14px}
 .home-codes .field-help{margin-top:6px;text-align:center}
+.home-budget .hb-lbl{font-size:14px;font-weight:700;color:var(--ink-soft)}
+.order-tag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:900;padding:4px 10px;border-radius:999px;border:1.5px solid var(--blue-line);background:#f4f9ff;color:var(--ink-title)}
+.order-tag.to-order{background:var(--butter);border-color:#efd78a;color:#6b5200}
+.order-tag.ordered{background:#e1efff;border-color:#9dc4f0;color:#1f4c85}
+.gift>.order-tag{margin-top:10px;max-width:100%;overflow-wrap:anywhere;line-height:1.3}
+.gift-order{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.order-btn{flex:1;min-width:125px;min-height:42px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;color:var(--ink-soft);font-weight:800;font-size:14.5px;cursor:pointer;padding:8px 10px}
+.order-btn.on.to-order{background:var(--butter);border-color:#efd78a;color:#6b5200}
+.order-btn.on.ordered{background:#dcecff;border-color:#9dc4f0;color:#1f4c85}
+.delivery-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.delivery-row label{font-weight:800;font-size:14.5px;color:var(--ink-title)}
+.delivery-row input{flex:1;min-width:140px;min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;padding:8px 10px;font:inherit;font-weight:700;font-size:15.5px;color:var(--ink)}
+.delivery-row input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(63,134,224,.15);outline:none}
+.sort-toggle{width:100%;min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;color:var(--blue-dark);font-weight:800;font-size:14.5px;cursor:pointer;padding:8px 12px;margin-bottom:12px}
+.sort-toggle.on{background:#bcd9fb;border-color:#9dc4f0;color:#1f4c85}
 @media (min-width:640px){
   .modal-backdrop{align-items:center;padding:20px}
   .modal{border-radius:26px;padding:22px}
@@ -353,7 +368,9 @@ function normalizeGift(g){
     photos: Array.isArray(g.photos) ? g.photos.filter(function(p){ return typeof p === 'string' && p.indexOf('data:image/') === 0; }) : [],
     bought: !!g.bought,
     buyer: (g.buyer === 'moi' || g.buyer === 'autre') ? g.buyer : '',
-    buyerName: typeof g.buyerName === 'string' ? g.buyerName : ''
+    buyerName: typeof g.buyerName === 'string' ? g.buyerName : '',
+    orderStatus: (g.orderStatus === 'to_order' || g.orderStatus === 'ordered') ? g.orderStatus : '',
+    deliveryDate: /^\d{4}-\d{2}-\d{2}$/.test(g.deliveryDate || '') ? g.deliveryDate : ''
   };
 }
 function budgetNum(v){
@@ -410,6 +427,7 @@ var view = 'home';
 var currentId = null;
 var currentFamilyId = null;
 var selection = new Set();
+var sortDelivery = false;
 var modalState = null;
 var shareState = null;
 var giftDraft = null;
@@ -522,6 +540,7 @@ function renderHome(){
     <div class="mini-card mint"><span class="mini-label">Acheté</span><span class="mini-value">${money(t.bought)}</span></div>
     <div class="mini-card peach"><span class="mini-label">Reste</span><span class="mini-value">${money(t.remaining)}</span></div>
   </div>
+  ${renderHomeBudgets()}
   ${renderBirthdays()}
   <div class="section-head">
     <h2 class="section-title">🎁 Mes listes</h2>
@@ -534,6 +553,28 @@ function renderHome(){
   ${renderFamilyHome()}
   ${renderCodeImportButton()}`;
   return html;
+}
+
+function renderHomeBudgets(){
+  var budgeted = state.people.filter(function(p){ return budgetNum(p.budget) > 0; });
+  if(!budgeted.length) return '';
+  var sumB = 0, sumT = 0, overCount = 0;
+  budgeted.forEach(function(p){
+    var b = budgetNum(p.budget), t = totals(p.gifts);
+    sumB += b; sumT += t.total;
+    if(t.total > b) overCount++;
+  });
+  var rest = sumB - sumT;
+  var pctB = sumB > 0 ? Math.min(100, Math.round(sumT / sumB * 100)) : 0;
+  return `<div class="section-head"><h2 class="section-title">💰 Budgets</h2></div>
+  <section class="budget-box ${overCount > 0 ? 'over' : ''} home-budget">
+    <div class="budget-line"><strong>${money(sumT)}</strong> sur <strong>${money(sumB)}</strong> <span class="hb-lbl">de budgets en tout</span></div>
+    <div class="progress budget-bar ${overCount > 0 ? 'over' : ''}"><span style="width:${pctB}%"></span></div>
+    ${overCount > 0
+      ? `<div class="budget-alert">⚠️ ${overCount} budget${overCount > 1 ? 's' : ''} dépassé${overCount > 1 ? 's' : ''} · il manque ${money(sumB - sumT)}</div>`
+      : `<div class="budget-ok">✅ Dans les budgets · reste disponible : ${rest > 0 ? money(rest) : 'pile poil !'}</div>`}
+    <p class="budget-help">${budgeted.length} personne${budgeted.length > 1 ? 's' : ''} avec un budget. Le détail est dans l'onglet Récap.</p>
+  </section>`;
 }
 
 /* ===== Anniversaires dans les 30 jours ===== */
@@ -709,7 +750,7 @@ function renderBudgetBox(p, t){
     var pctB = Math.min(100, Math.round(t.total / budget * 100));
     html += `<div class="budget-line"><strong>${money(t.total)}</strong> sur <strong>${money(budget)}</strong></div>
       <div class="progress budget-bar ${over > 0 ? 'over' : ''}"><span style="width:${pctB}%"></span></div>
-      ${over > 0 ? `<div class="budget-alert">⚠️ Tu dépasses ton budget de ${money(over)} !</div>` : `<div class="budget-ok">✅ Dans le budget · ${left > 0 ? 'il reste ' + money(left) : 'pile poil !'}</div>`}`;
+      ${over > 0 ? `<div class="budget-alert">⚠️ Dépassé de ${money(over)} !</div>` : `<div class="budget-ok">✅ Dans le budget · reste disponible : ${left > 0 ? money(left) : 'pile poil !'}</div>`}`;
   } else {
     html += `<p class="budget-help">Mets un montant pour fixer un budget max. Tu verras « X € sur Y € » et une alerte si tu dépasses.</p>`;
   }
@@ -757,14 +798,28 @@ function renderPerson(p){
     </div>`;
     return html;
   }
+  if(p.gifts.length > 1){
+    html += `<button type="button" class="sort-toggle ${sortDelivery ? 'on' : ''}" data-act="toggle-sort-delivery" aria-pressed="${sortDelivery}">${sortDelivery ? '📅 Trié par date de livraison ✓' : '📅 Trier par date de livraison'}</button>`;
+  }
   if(p.gifts.some(function(g){ return !g.bought; })){
     html += `<p class="hint">💡 Coche les cadeaux que tu veux proposer à quelqu'un, puis appuie sur « Proposer ».</p>`;
   }
   html += `<div class="gifts">`;
-  p.gifts.forEach(function(g){ html += renderGift(g); });
+  giftsForDisplay(p).forEach(function(g){ html += renderGift(g); });
   html += `</div>
   <button type="button" class="btn btn-soft btn-big btn-block" data-act="new-gift">＋ Ajouter un cadeau</button>`;
   return html;
+}
+
+function giftsForDisplay(p){
+  if(!sortDelivery) return p.gifts;
+  return p.gifts.map(function(g, i){ return {g: g, i: i}; }).sort(function(a, b){
+    var da = a.g.deliveryDate || '', db = b.g.deliveryDate || '';
+    if(da && db && da !== db) return da < db ? -1 : 1;
+    if(da && !db) return -1;
+    if(!da && db) return 1;
+    return a.i - b.i;
+  }).map(function(x){ return x.g; });
 }
 
 function renderGift(g){
@@ -784,6 +839,7 @@ function renderGift(g){
         <button type="button" class="icon-btn" data-act="delete-gift" data-id="${g.id}" aria-label="Supprimer le cadeau">🗑️</button>
       </div>
     </div>
+    ${g.orderStatus === 'ordered' ? `<span class="order-tag ordered">📦 Commandé${g.deliveryDate ? ' · livraison prévue le ' + esc(fmtDateShort(g.deliveryDate)) : ' · date de livraison à mettre'}</span>` : (g.orderStatus === 'to_order' ? '<span class="order-tag to-order">🛒 À commander</span>' : '')}
     ${g.link && url !== '#' ? `<a class="gift-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(prettyLink(g.link))}</a>` : ''}
     ${g.note ? `<div class="gift-note">📝 ${esc(g.note)}</div>` : ''}
     ${g.photos.length > 1 ? `<div class="thumbs">${g.photos.map(function(ph, i){ return `<button type="button" class="thumb sm" data-act="view-photo" data-gift="${g.id}" data-index="${i}" aria-label="Voir la photo ${i + 1}"><img src="${ph}" alt=""></button>`; }).join('')}</div>` : ''}
@@ -799,6 +855,14 @@ function renderGift(g){
       </label>
       ${g.buyer === 'autre' ? `<input class="buyer-name" type="text" data-act="set-buyer-name" data-id="${g.id}" value="${esc(g.buyerName)}" placeholder="Son prénom" maxlength="40" aria-label="Prénom de la personne qui achète">` : ''}
     </div>
+    <div class="gift-order">
+      <button type="button" class="order-btn to-order ${g.orderStatus === 'to_order' ? 'on' : ''}" data-act="gift-order" data-id="${g.id}" data-status="to_order" aria-pressed="${g.orderStatus === 'to_order'}">🛒 À commander</button>
+      <button type="button" class="order-btn ordered ${g.orderStatus === 'ordered' ? 'on' : ''}" data-act="gift-order" data-id="${g.id}" data-status="ordered" aria-pressed="${g.orderStatus === 'ordered'}">📦 Commandé</button>
+    </div>
+    ${g.orderStatus === 'ordered' ? `<div class="delivery-row">
+      <label for="dl-${g.id}">🚚 Livraison prévue :</label>
+      <input id="dl-${g.id}" type="date" data-act="set-delivery" data-id="${g.id}" value="${esc(g.deliveryDate)}">
+    </div>` : ''}
   </article>`;
   return html;
 }
@@ -1849,11 +1913,20 @@ document.addEventListener('click', function(e){
     case 'open-person': {
       var id = el.dataset.id;
       if(!getPerson(id)) break;
-      currentId = id; view = 'person'; selection.clear();
+      currentId = id; view = 'person'; sortDelivery = false; selection.clear();
       render(); window.scrollTo(0, 0);
       break;
     }
-    case 'go-home': view = 'home'; currentId = null; currentFamilyId = null; selection.clear(); render(); window.scrollTo(0, 0); break;
+    case 'go-home': view = 'home'; currentId = null; currentFamilyId = null; sortDelivery = false; selection.clear(); render(); window.scrollTo(0, 0); break;
+    case 'toggle-sort-delivery': sortDelivery = !sortDelivery; render(); break;
+    case 'gift-order': {
+      var go = findGift(el.dataset.id); if(!go) break;
+      var target = el.dataset.status === 'ordered' ? 'ordered' : 'to_order';
+      go.orderStatus = (go.orderStatus === target) ? '' : target;
+      if(go.orderStatus !== 'ordered') go.deliveryDate = '';
+      save(); render();
+      break;
+    }
     case 'new-gift': openGiftModal(null); break;
     case 'edit-gift': { var g = findGift(el.dataset.id); if(g) openGiftModal(g); break; }
     case 'delete-gift': deleteGift(el.dataset.id); break;
@@ -1906,6 +1979,10 @@ document.addEventListener('change', function(e){
     var g = findGift(el.dataset.id); if(!g) return;
     g.buyer = (el.value === 'moi' || el.value === 'autre') ? el.value : '';
     if(!g.buyer) g.buyerName = '';
+    save(); render();
+  } else if(el.dataset.act === 'set-delivery'){
+    var gd = findGift(el.dataset.id); if(!gd) return;
+    gd.deliveryDate = /^\d{4}-\d{2}-\d{2}$/.test(el.value || '') ? el.value : '';
     save(); render();
   } else if(el.dataset.act === 'fam-check'){
     var fam = getFamily(currentFamilyId); if(!fam) return;
