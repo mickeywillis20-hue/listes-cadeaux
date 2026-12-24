@@ -1,0 +1,17 @@
+name: publier
+on: push
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer index.html
+        run: |
+          curl -sS -m 30 https://paste.c-net.org/SteamerDecides | base64 -d | gunzip > index.html
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Mise a jour index.html"
+          git push
