@@ -275,6 +275,7 @@ body.has-propose #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .order-tag.to-order{background:var(--butter);border-color:#efd78a;color:#6b5200}
 .order-tag.ordered{background:#e1efff;border-color:#9dc4f0;color:#1f4c85}
 .order-tag.late{background:#fde7e2;border-color:#f2beb2;color:#9c3a2c}
+.order-tag.received{background:#e3f5ec;border-color:#9ed9c0;color:#2b6b55}
 .gift>.order-tag{margin-top:10px;max-width:100%;overflow-wrap:anywhere;line-height:1.3}
 .late-list{display:flex;flex-direction:column}
 .late-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#fff3ef,#ffe7e1);border:2px solid #f2beb2;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
@@ -288,6 +289,8 @@ body.has-propose #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .order-btn{flex:1;min-width:125px;min-height:42px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;color:var(--ink-soft);font-weight:800;font-size:14.5px;cursor:pointer;padding:8px 10px}
 .order-btn.on.to-order{background:var(--butter);border-color:#efd78a;color:#6b5200}
 .order-btn.on.ordered{background:#dcecff;border-color:#9dc4f0;color:#1f4c85}
+.parcel-btn{width:100%;min-height:44px;margin-top:8px;border-radius:14px;border:2px solid #9ed9c0;background:#f2fbf7;color:#2b6b55;font-weight:800;font-size:15px;cursor:pointer;padding:8px 12px}
+.parcel-btn.on{background:var(--mint);border-color:#8fd6bb;color:var(--mint-ink)}
 .delivery-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .delivery-row label{font-weight:800;font-size:14.5px;color:var(--ink-title)}
 .delivery-row input{flex:1;min-width:140px;min-height:44px;border-radius:14px;border:2px solid var(--blue-line);background:#f8fbff;padding:8px 10px;font:inherit;font-weight:700;font-size:15.5px;color:var(--ink)}
@@ -379,6 +382,7 @@ function normalizeGift(g){
     buyer: (g.buyer === 'moi' || g.buyer === 'autre') ? g.buyer : '',
     buyerName: typeof g.buyerName === 'string' ? g.buyerName : '',
     orderStatus: (g.orderStatus === 'to_order' || g.orderStatus === 'ordered') ? g.orderStatus : '',
+    parcelReceived: !!g.parcelReceived,
     deliveryDate: /^\d{4}-\d{2}-\d{2}$/.test(g.deliveryDate || '') ? g.deliveryDate : ''
   };
 }
@@ -601,7 +605,7 @@ function parseIsoDate(iso){
   return d;
 }
 function lateInfo(g){
-  if(g.orderStatus !== 'ordered' || !g.deliveryDate) return null;
+  if(g.orderStatus !== 'ordered' || g.parcelReceived || !g.deliveryDate) return null;
   var d = parseIsoDate(g.deliveryDate);
   if(!d) return null;
   var diff = Math.round((d - startOfToday()) / 86400000);
@@ -907,6 +911,7 @@ function renderGift(g){
       </div>
     </div>
     ${g.orderStatus === 'ordered' ? (function(){
+      if(g.parcelReceived) return `<span class="order-tag received">📬 Colis reçu</span>`;
       var late = lateInfo(g);
       if(late) return `<span class="order-tag late">⏰ En retard de ${late.days} jour${late.days > 1 ? 's' : ''} · livraison prévue le ${esc(fmtDateShort(g.deliveryDate))}</span>`;
       return `<span class="order-tag ordered">📦 Commandé${g.deliveryDate ? ' · livraison prévue le ' + esc(fmtDateShort(g.deliveryDate)) : ' · date de livraison à mettre'}</span>`;
@@ -933,7 +938,8 @@ function renderGift(g){
     ${g.orderStatus === 'ordered' ? `<div class="delivery-row">
       <label for="dl-${g.id}">🚚 Livraison prévue :</label>
       <input id="dl-${g.id}" type="date" data-act="set-delivery" data-id="${g.id}" value="${esc(g.deliveryDate)}">
-    </div>` : ''}
+    </div>
+    <button type="button" class="parcel-btn ${g.parcelReceived ? 'on' : ''}" data-act="parcel-received" data-id="${g.id}" aria-pressed="${!!g.parcelReceived}">${g.parcelReceived ? '✅ Colis reçu' : '⬜ Colis reçu ?'}</button>` : ''}
   </article>`;
   return html;
 }
@@ -1686,7 +1692,7 @@ function copyListLink(){
 function addSharedPerson(src){
   var np = normalizePerson(src);
   np.id = uid();
-  np.gifts = np.gifts.map(function(g){ g.id = uid(); g.bought = false; g.buyer = ''; g.buyerName = ''; return g; });
+  np.gifts = np.gifts.map(function(g){ g.id = uid(); g.bought = false; g.buyer = ''; g.buyerName = ''; g.parcelReceived = false; return g; });
   state.people.push(np);
   if(!save()){ state.people.pop(); return false; }
   view = 'person'; currentId = np.id; selection.clear(); closeModal(); render(); window.scrollTo(0, 0);
@@ -1994,8 +2000,13 @@ document.addEventListener('click', function(e){
       var go = findGift(el.dataset.id); if(!go) break;
       var target = el.dataset.status === 'ordered' ? 'ordered' : 'to_order';
       go.orderStatus = (go.orderStatus === target) ? '' : target;
-      if(go.orderStatus !== 'ordered') go.deliveryDate = '';
+      if(go.orderStatus !== 'ordered'){ go.deliveryDate = ''; go.parcelReceived = false; }
       save(); render();
+      break;
+    }
+    case 'parcel-received': {
+      var gp = findGift(el.dataset.id); if(!gp) break;
+      gp.parcelReceived = !gp.parcelReceived; save(); render();
       break;
     }
     case 'new-gift': openGiftModal(null); break;
