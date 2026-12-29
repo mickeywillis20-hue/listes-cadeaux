@@ -1,5 +1,5 @@
 // Service worker des listes de cadeaux de Julu : garde la page hors ligne.
-const CACHE_NAME = "julu-cadeaux-v1";
+const CACHE_NAME = "julu-cadeaux-v2";
 
 const ASSETS = [
   "./",
