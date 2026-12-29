@@ -1,0 +1,44 @@
+name: Mise a jour outils maison
+on:
+  push:
+    paths:
+      - '.github/workflows/julu-maj.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer la mise a jour
+        run: |
+          set -e
+          BASE="https://raw.githubusercontent.com/mickeywillis20-hue/mes-applis/main/_outils"
+          pip install --quiet pillow
+          curl -fsSL "$BASE/faire-icones.py" -o /tmp/faire-icones.py
+          curl -fsSL "$BASE/sauvegarde-drive.js" | sed 's/box-sizing:border-box} eagle"/box-sizing:border-box}"/' > sauvegarde-drive.js
+          curl -fsSL "$BASE/files/listes-cadeaux/manifest.webmanifest" -o manifest.webmanifest
+          curl -fsSL "$BASE/files/listes-cadeaux/sw.js" -o sw.js
+          python3 /tmp/faire-icones.py listes-cadeaux icons
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          old = '<meta name="apple-mobile-web-app-title" content="Cadeaux Julu">'
+          new = old + '\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/icon-192.png">'
+          assert s.count(old) == 1
+          s = s.replace(old, new)
+          deb = s.index('/* ===== Petit plus : manifeste')
+          fin = s.index('/* ===== D\u00e9marrage ===== */')
+          assert deb < fin
+          s = s[:deb] + s[fin:]
+          old = '})();\n</script>\n</body>\n</html>'
+          new = '})();\n</script>\n<script src="sauvegarde-drive.js" data-app="listes-cadeaux" data-nom="Listes de cadeaux" data-cles="julu-listes-cadeaux-" defer></script>\n<script>\n  if ("serviceWorker" in navigator) {\n    window.addEventListener("load", function () {\n      navigator.serviceWorker.register("sw.js").catch(function () {});\n    });\n  }\n</script>\n</body>\n</html>'
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          PY
+          git rm -q .github/workflows/julu-maj.yml
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Rendre l'appli installable et ajouter la sauvegarde Google Drive"
+          git push
