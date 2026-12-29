@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cadeaux Julu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <style>
@@ -2095,26 +2098,19 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Enter' && e.target && e.target.id === 'budgetInput'){ e.preventDefault(); saveBudget(); }
 });
 
-/* ===== Petit plus : manifeste pour "Ajouter à l'écran d'accueil" ===== */
-try {
-  var icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23bcd9fb'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E";
-  var manifest = {
-    name: 'Listes de cadeaux de Julu', short_name: 'Cadeaux Julu',
-    start_url: location.href.split('#')[0], display: 'standalone',
-    background_color: '#eff6ff', theme_color: '#b6d7fb',
-    icons: [{src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any'}]
-  };
-  var link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'}));
-  document.head.appendChild(link);
-} catch(e){}
-
 /* ===== Démarrage ===== */
 render();
 checkIncomingLink();
 
 })();
+</script>
+<script src="sauvegarde-drive.js" data-app="listes-cadeaux" data-nom="Listes de cadeaux" data-cles="julu-listes-cadeaux-" defer></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
